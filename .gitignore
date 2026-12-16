@@ -1,0 +1,31 @@
+# Local agent skills, plugins, rules, and notes
+.agents/
+GLOBALRULES.md
+PLAN.md
+THETESTRULE.md
+
+# Environment variables (Checklist K9 — never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Dependencies & build artifacts (Next.js / Node / TypeScript)
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local file uploads fallback (Docker/dev)
+uploads/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db

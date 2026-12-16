@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe Vòng 1 — e-Portfolio 2026 (ngminhtue.id.vn)</title>
+  <style>
+    :root {
+      --bg-canvas: #eef2f6;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --surface: #f8fafc;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      line-height: 1.32;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Action toolbar (hidden when printing to PDF) */
+    .no-print {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #334155;
+      font-size: 13px;
+    }
+
+    .no-print .toolbar-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .no-print .toolbar-meta strong {
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .no-print .toolbar-meta span {
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .print-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #60a5fa;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .print-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* Single A4 Sheet */
+    .a4-wrapper {
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      height: 281mm;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      padding: 6.5mm 7mm;
+      display: flex;
+      flex-direction: column;
+      gap: 5.5px;
+      overflow: hidden;
+    }
+
+    /* Header blueprint bar */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 5px;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .header-kicker {
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .header-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .domain-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      color: #e0f2fe;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .stack-pill {
+      font-size: 7.5px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    /* Sitemap & RBAC strip */
+    .sitemap-strip {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 5px;
+    }
+
+    .role-node {
+      border: 1px dashed var(--line);
+      background: var(--surface);
+      border-radius: 4px;
+      padding: 4px 6px;
+      font-size: 7.5px;
+    }
+
+    .role-node.public {
+      border-color: var(--blue-border);
+      background: var(--blue-soft);
+    }
+
+    .role-node.admin {
+      border-color: var(--line);
+      background: var(--surface);
+    }
+
+    .role-node.verifier {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+
+    .role-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 8px;
+      margin-bottom: 1.5px;
+    }
+
+    .role-badge {
+      font-size: 7px;
+      padding: 0.5px 4px;
+      border-radius: 3px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .role-desc {
+      color: var(--muted);
+      font-size: 7.2px;
+      line-height: 1.25;
+    }
+
+    /* Wireframe Section Box */
+    .wf-box {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 5.5px 7px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px dashed var(--line-soft);
+      padding-bottom: 3px;
+    }
+
+    .wf-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .m-tag {
+      display: inline-block;
+      font-size: 7.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--blue);
+      padding: 1px 4.5px;
+      border-radius: 3px;
+      letter-spacing: 0.02em;
+    }
+
+    .m-tag.bonus {
+      background: #475569;
+    }
+
+    .wf-title {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .wf-meta {
+      font-size: 7px;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+
+    /* M1 Hero Profile Card */
+    .m1-grid {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .avatar-wire {
+      width: 52px;
+      height: 52px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 7px;
+      color: var(--subtle);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .m1-info h2 {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .m1-sub {
+      font-size: 8px;
+      font-weight: 600;
+      color: var(--blue);
+      margin-bottom: 2px;
+    }
+
+    .m1-summary {
+      font-size: 7.6px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .chip {
+      font-size: 7px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .chip.privacy {
+      border-style: dashed;
+      color: var(--subtle);
+      font-weight: 500;
+    }
+
+    .cv-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .btn-wire {
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px solid #1e40af;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .cv-note {
+      font-size: 6.8px;
+      color: var(--subtle);
+    }
+
+    /* Main 2-column dashboard grid */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 45% 1fr;
+      gap: 6px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5.5px;
+      min-height: 0;
+    }
+
+    /* M2 Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-left: 8px;
+      border-left: 1.5px solid var(--blue-border);
+      margin-left: 3px;
+    }
+
+    .tl-item {
+      position: relative;
+      font-size: 7.5px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 1px solid #ffffff;
+    }
+
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tl-period {
+      color: var(--blue);
+      font-size: 7px;
+      font-weight: 700;
+    }
+
+    .tl-desc {
+      color: var(--muted);
+      font-size: 7.2px;
+    }
+
+    /* M3 Radar + 6 domains */
+    .m3-wrap {
+      display: grid;
+      grid-template-columns: 142px 1fr;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .radar-box {
+      border: 1px dashed var(--line);
+      border-radius: 4px;
+      background: var(--surface);
+      padding: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-caption {
+      font-size: 6.6px;
+      color: var(--subtle);
+      font-weight: 600;
+      margin-top: -2px;
+    }
+
+    .domain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+
+    .domain-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .domain-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 7px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      height: 4px;
+      background: var(--line-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 2px;
+    }
+
+    .skill-pill {
+      font-size: 6.8px;
+      padding: 1px 4px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* M6 Activities */
+    .act-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .act-row {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 5px;
+      align-items: start;
+      font-size: 7.4px;
+      padding: 2.5px 4px;
+      border-radius: 3px;
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+    }
+
+    .year-badge {
+      font-size: 7px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      text-align: center;
+      padding: 1px 0;
+      border-radius: 3px;
+    }
+
+    .act-title {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .act-sub {
+      color: var(--muted);
+      font-size: 7px;
+    }
+
+    /* M4 Projects */
+    .proj-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+    }
+
+    .proj-card {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 4.5px 6px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .proj-name {
+      font-size: 8.2px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .proj-role {
+      font-size: 6.8px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 0.5px 4px;
+      border-radius: 3px;
+    }
+
+    .proj-body {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .proj-thumb {
+      width: 58px;
+      height: 40px;
+      border: 1px dashed #94a3b8;
+      border-radius: 3px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6.5px;
+      color: var(--subtle);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .proj-points {
+      font-size: 7.2px;
+      color: var(--muted);
+      line-height: 1.28;
+    }
+
+    .proj-points b {
+      color: var(--ink);
+    }
+
+    .proj-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 1px;
+    }
+
+    .link-tag {
+      font-size: 6.7px;
+      padding: 0.5px 4px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: #ffffff;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    /* M5 Certificates & Anti-tamper */
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cert-card {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 4px 6px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      align-items: center;
+      background: #ffffff;
+    }
+
+    .cert-card.verified {
+      border-left: 3px solid var(--green);
+      background: #f8fffc;
+    }
+
+    .cert-card.pending {
+      border-left: 3px solid var(--amber);
+      background: #fffdf7;
+    }
+
+    .cert-title {
+      font-size: 7.8px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cert-meta {
+      font-size: 6.9px;
+      color: var(--muted);
+      margin: 1px 0 2px;
+    }
+
+    .cert-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .status-badge {
+      font-size: 6.7px;
+      font-weight: 800;
+      padding: 1px 4.5px;
+      border-radius: 3px;
+    }
+
+    .status-badge.ok {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .status-badge.wait {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .hash-pill {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 6.6px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 0.5px 4px;
+      border-radius: 3px;
+    }
+
+    .qr-wire {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+
+    .antitamper-note {
+      font-size: 6.9px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 3px;
+      padding: 2.5px 5px;
+    }
+
+    /* M7 Blog */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5px;
+    }
+
+    .blog-card {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 4px 5.5px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .blog-title {
+      font-size: 7.4px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .blog-meta {
+      font-size: 6.7px;
+      color: var(--subtle);
+    }
+
+    /* Footer bar */
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 7px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-size: 7px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .footer-bar strong {
+      color: var(--ink);
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .a4-wrapper {
+        padding: 0;
+      }
+
+      .a4-sheet {
+        width: 100%;
+        height: 280mm;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div class="toolbar-meta">
+      <strong>Wireframe 01 trang (Nộp Vòng 1 — e-Portfolio 2026 Bảng A)</strong>
+      <span>Tên miền: https://ngminhtue.id.vn · Mở in và chọn: Save as PDF · Khổ giấy A4 · Lề Minimum/None · Bật Background graphics</span>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">In / Lưu PDF (1 trang A4)</button>
+  </div>
+
+  <div class="a4-wrapper">
+    <main class="a4-sheet" aria-label="Wireframe Dashboard e-Portfolio ngminhtue.id.vn">
+      <!-- HEADER BLUEPRINT -->
+      <header class="header-bar">
+        <div class="header-left">
+          <div class="header-kicker">Phác thảo Cấu trúc &amp; Wireframe Vòng 1 (K3) · Bảng A – Cá nhân có Cơ sở dữ liệu</div>
+          <div class="header-title">e-PORTFOLIO ĐỊNH DANH SỐ — NGUYỄN MINH TUỆ (ĐH SƯ PHẠM KỸ THUẬT – ĐHĐN)</div>
+        </div>
+        <div class="header-right">
+          <div class="domain-pill">HTTPS · https://ngminhtue.id.vn</div>
+          <div class="stack-pill">Next.js (TypeScript) · Prisma · PostgreSQL · Docker · Vercel</div>
+        </div>
+      </header>
+
+      <!-- SITEMAP & RBAC ARCHITECTURE -->
+      <section class="sitemap-strip" aria-label="Sitemap và Phân quyền 3 vai trò">
+        <div class="role-node public">
+          <div class="role-head">
+            <span>1. GUEST (Công khai — Không đăng nhập)</span>
+            <span class="role-badge">GET</span>
+          </div>
+          <div class="role-desc">
+            <strong>Dashboard / (M1–M7 động từ DB)</strong> · /projects/[slug] · /blog/[slug] · <strong>/verify/[id]</strong> (QR &amp; SHA-256)
+          </div>
+        </div>
+        <div class="role-node admin">
+          <div class="role-head">
+            <span>2. ADMIN (/admin — Quản trị viên)</span>
+            <span class="role-badge">bcryptjs + JWT</span>
+          </div>
+          <div class="role-desc">
+            CRUD toàn bộ M1–M7 · Upload CV PDF &amp; ảnh · Reset dữ liệu demo · <em>Không được tự duyệt M5</em>
+          </div>
+        </div>
+        <div class="role-node verifier">
+          <div class="role-head">
+            <span>3. VERIFIER (/verifier — Người xác thực)</span>
+            <span class="role-badge">RBAC</span>
+          </div>
+          <div class="role-desc">
+            Đối chiếu link/file gốc hàng chờ <strong>PENDING</strong> → Bấm <strong>VERIFIED / REJECTED</strong> · Khóa hash SHA-256
+          </div>
+        </div>
+      </section>
+
+      <!-- M1: PROFILE HERO CARD -->
+      <section class="wf-box" aria-label="M1 Giới thiệu và định danh">
+        <div class="wf-head">
+          <div class="wf-title-wrap">
+            <span class="m-tag">M1</span>
+            <h1 class="wf-title">Giới thiệu &amp; Định danh số (Profile Hero Card)</h1>
+          </div>
+          <span class="wf-meta">Bảng DB: profile · Dữ liệu động 100%</span>
+        </div>
+        <div class="m1-grid">
+          <div class="avatar-wire">Ảnh chân dung<br />(1:1)</div>
+          <div class="m1-info">
+            <h2>Nguyễn Minh Tuệ — Sinh viên ĐH Sư phạm Kỹ thuật (ĐHĐN)</h2>
+            <div class="m1-sub">Định hướng: Phát triển Phần mềm Fullstack (Next.js / TypeScript / PostgreSQL)</div>
+            <p class="m1-summary">
+              <strong>Tóm tắt &amp; Mục tiêu nghề nghiệp:</strong> Sinh viên chuyên ngành Công nghệ thông tin định hướng xây dựng ứng dụng web an toàn, hiệu năng cao và sẵn sàng ứng tuyển thực tập sinh Kỹ sư Phần mềm trong năm 2027.
+            </p>
+            <div class="contact-row">
+              <span class="chip">Web: ngminhtue.id.vn</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">LinkedIn</span>
+              <span class="chip">Email liên hệ</span>
+              <span class="chip privacy">Ẩn CCCD &amp; địa chỉ nhà chi tiết (K13)</span>
+            </div>
+          </div>
+          <div class="cv-cta">
+            <div class="btn-wire">Tải CV (PDF)</div>
+            <span class="cv-note">Lưu Cloudinary / Docker Volume</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN 2-COLUMN DASHBOARD -->
+      <div class="dash-grid">
+        <!-- LEFT COLUMN: M2, M3, M6 -->
+        <div class="col-stack">
+          <!-- M2: EDUCATION TIMELINE -->
+          <section class="wf-box">
+            <div class="wf-head">
+              <div class="wf-title-wrap">
+                <span class="m-tag">M2</span>
+                <h2 class="wf-title">Học vấn (Timeline)</h2>
+              </div>
+              <span class="wf-meta">Bảng DB: educations</span>
+            </div>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-head">
+                  <span>ĐH Sư phạm Kỹ thuật – ĐH Đà Nẵng (UTE)</span>
+                  <span class="tl-period">2023 – 2027</span>
+                </div>
+                <div class="tl-desc">Ngành Công nghệ thông tin · Học phần tiêu biểu: CSDL, Lập trình Web, Công nghệ phần mềm, An toàn thông tin.</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-head">
+                  <span>Đồ án chuyên ngành &amp; Tự nghiên cứu</span>
+                  <span class="tl-period">2025 – 2026</span>
+                </div>
+                <div class="tl-desc">Thực hành quy trình phát triển hệ thống Fullstack, thiết kế ERD PostgreSQL và đóng gói Docker Compose.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- M3: SKILLS & 6 DIGITAL DOMAINS -->
+          <section class="wf-box" style="flex: 1;">
+            <div class="wf-head">
+              <div class="wf-title-wrap">
+                <span class="m-tag">M3</span>
+                <h2 class="wf-title">Kỹ năng &amp; 6 Miền Năng lực số</h2>
+              </div>
+              <span class="wf-meta">TT 02/2025/TT-BGDĐT · Bảng DB: skills</span>
+            </div>
+            <div class="m3-wrap">
+              <div class="radar-box">
+                  <svg viewBox="0 0 156 116" width="136" height="102" aria-label="Biểu đồ Radar 6 miền năng lực số">
+                    <!-- Outer hexagon (center 78,58 radius 42) -->
+                    <polygon points="78,16 114,37 114,79 78,100 42,79 42,37" fill="none" stroke="#cbd5e1" stroke-width="1" />
+                    <!-- Mid hexagon -->
+                    <polygon points="78,30 102,44 102,72 78,86 54,72 54,44" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2" />
+                    <!-- Axes -->
+                    <line x1="78" y1="16" x2="78" y2="100" stroke="#cbd5e1" stroke-width="0.8" />
+                    <line x1="42" y1="37" x2="114" y2="79" stroke="#cbd5e1" stroke-width="0.8" />
+                    <line x1="114" y1="37" x2="42" y2="79" stroke="#cbd5e1" stroke-width="0.8" />
+                    <!-- Data polygon -->
+                    <polygon points="78,22 107,41 104,74 78,92 47,76 48,40" fill="rgba(37, 99, 235, 0.22)" stroke="#1d4ed8" stroke-width="1.6" />
+                    <!-- Labels -->
+                    <text x="78" y="10" text-anchor="middle" font-size="6.4" font-weight="700" fill="#0f172a">1. Dữ liệu</text>
+                    <text x="118" y="36" text-anchor="start" font-size="6.4" font-weight="700" fill="#0f172a">2. Hợp tác</text>
+                    <text x="118" y="83" text-anchor="start" font-size="6.4" font-weight="700" fill="#0f172a">3. Sáng tạo</text>
+                    <text x="78" y="111" text-anchor="middle" font-size="6.4" font-weight="700" fill="#0f172a">4. An toàn</text>
+                    <text x="38" y="83" text-anchor="end" font-size="6.4" font-weight="700" fill="#0f172a">5. GQVĐ</text>
+                    <text x="38" y="36" text-anchor="end" font-size="6.4" font-weight="700" fill="#0f172a">6. Ứng dụng AI</text>
+                  </svg>
+                <div class="radar-caption">Biểu đồ Radar + Link minh chứng</div>
+              </div>
+              <div class="domain-list">
+                <div class="domain-row">
+                  <div class="domain-label"><span>1. Khai thác dữ liệu &amp; thông tin</span><span>85% · [Minh chứng]</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 85%;"></div></div>
+                </div>
+                <div class="domain-row">
+                  <div class="domain-label"><span>2. Giao tiếp &amp; hợp tác môi trường số</span><span>80% · [Minh chứng]</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 80%;"></div></div>
+                </div>
+                <div class="domain-row">
+                  <div class="domain-label"><span>3. Sáng tạo nội dung số</span><span>78% · [Minh chứng]</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 78%;"></div></div>
+                </div>
+                <div class="domain-row">
+                  <div class="domain-label"><span>4. An toàn số</span><span>84% · [Minh chứng]</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 84%;"></div></div>
+                </div>
+                <div class="domain-row">
+                  <div class="domain-label"><span>5. Giải quyết vấn đề</span><span>88% · [Minh chứng]</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div>
+                </div>
+                <div class="domain-row">
+                  <div class="domain-label"><span>6. Ứng dụng trí tuệ nhân tạo (AI)</span><span>82% · [Minh chứng]</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">TypeScript / Next.js</span>
+              <span class="skill-pill">Node.js / Prisma</span>
+              <span class="skill-pill">PostgreSQL</span>
+              <span class="skill-pill">Docker Compose</span>
+              <span class="skill-pill">Git / GitHub Actions</span>
+              <span class="skill-pill">Ngoại ngữ &amp; Kỹ năng mềm</span>
+            </div>
+          </section>
+
+          <!-- M6: ACTIVITIES BY YEAR -->
+          <section class="wf-box">
+            <div class="wf-head">
+              <div class="wf-title-wrap">
+                <span class="m-tag">M6</span>
+                <h2 class="wf-title">Hoạt động &amp; Kinh nghiệm (Theo năm)</h2>
+              </div>
+              <span class="wf-meta">Bảng DB: activities</span>
+            </div>
+            <div class="act-list">
+              <div class="act-row">
+                <div class="year-badge">2026</div>
+                <div>
+                  <div class="act-title">Cuộc thi e-Portfolio 2026 &amp; Thực hành Phát triển Web</div>
+                  <div class="act-sub">Khoa Công nghệ số UTE · Thiết kế định danh số ngminhtue.id.vn &amp; học thuật</div>
+                </div>
+              </div>
+              <div class="act-row">
+                <div class="year-badge">2025</div>
+                <div>
+                  <div class="act-title">Hoạt động CLB Học thuật, Đoàn – Hội &amp; Tình nguyện</div>
+                  <div class="act-sub">Tham gia làm việc nhóm dự án công nghệ, hỗ trợ sinh viên và phong trào khoa</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: M4, M5, M7 -->
+        <div class="col-stack">
+          <!-- M4: PROJECTS (AT LEAST 2) -->
+          <section class="wf-box">
+            <div class="wf-head">
+              <div class="wf-title-wrap">
+                <span class="m-tag">M4</span>
+                <h2 class="wf-title">Dự án &amp; Sản phẩm (Tối thiểu 02 dự án)</h2>
+              </div>
+              <span class="wf-meta">Bảng DB: projects · /projects/[slug]</span>
+            </div>
+            <div class="proj-grid">
+              <article class="proj-card">
+                <div class="proj-head">
+                  <div class="proj-name">Dự án 01: Hệ thống e-Portfolio xác thực minh chứng số (ngminhtue.id.vn)</div>
+                  <span class="proj-role">Fullstack Developer</span>
+                </div>
+                <div class="proj-body">
+                  <div class="proj-thumb">Ảnh UI<br />Dashboard</div>
+                  <div class="proj-points">
+                    <div><b>Vấn đề:</b> Hồ sơ sinh viên tĩnh khó kiểm chứng độ tin cậy chứng chỉ và thiếu cập nhật động.</div>
+                    <div><b>Công cụ:</b> Next.js, TypeScript, Prisma, PostgreSQL, Docker, bcryptjs, SHA-256.</div>
+                    <div><b>Kết quả:</b> Dashboard động M1–M7, phân quyền 3 vai trò, chống sửa chứng chỉ đã duyệt.</div>
+                    <div class="proj-links">
+                      <span class="link-tag">Live Demo</span>
+                      <span class="link-tag">GitHub Repo</span>
+                      <span class="link-tag">Ảnh minh chứng</span>
+                      <span class="link-tag">/projects/[slug]</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj-card">
+                <div class="proj-head">
+                  <div class="proj-name">Dự án 02: Sản phẩm thực tế / Đồ án học phần tiêu biểu (Điền dự án thật)</div>
+                  <span class="proj-role">Backend / Frontend</span>
+                </div>
+                <div class="proj-body">
+                  <div class="proj-thumb">Ảnh chụp<br />Sản phẩm</div>
+                  <div class="proj-points">
+                    <div><b>Vấn đề:</b> Mô tả bài toán thực tế cần giải quyết của đồ án / sản phẩm cá nhân hoặc nhóm.</div>
+                    <div><b>Công cụ:</b> Liệt kê ngôn ngữ, framework, CSDL và công cụ kiểm thử đã áp dụng.</div>
+                    <div><b>Kết quả:</b> Số liệu kết quả cụ thể, tính năng hoàn thành và đường dẫn minh chứng đối chiếu.</div>
+                    <div class="proj-links">
+                      <span class="link-tag">Live Demo</span>
+                      <span class="link-tag">GitHub Repo</span>
+                      <span class="link-tag">Báo cáo / Ảnh</span>
+                      <span class="link-tag">/projects/[slug]</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- M5: CERTIFICATES & ANTI-TAMPER FLOW -->
+          <section class="wf-box" style="flex: 1;">
+            <div class="wf-head">
+              <div class="wf-title-wrap">
+                <span class="m-tag">M5</span>
+                <h2 class="wf-title">Thành tích &amp; Chứng chỉ (Luồng xác thực SHA-256)</h2>
+              </div>
+              <span class="wf-meta">certificates + verification_logs</span>
+            </div>
+            <div class="cert-list">
+              <div class="cert-card verified">
+                <div>
+                  <div class="cert-title">Chứng chỉ / Giải thưởng tiêu biểu (Đã được Verifier đối chiếu)</div>
+                  <div class="cert-meta">Đơn vị cấp · Ngày cấp · Mã tra cứu gốc · Lưu người duyệt &amp; thời điểm duyệt</div>
+                  <div class="cert-badges">
+                    <span class="status-badge ok">✓ ĐÃ XÁC THỰC (VERIFIED)</span>
+                    <span class="hash-pill">SHA-256: 9f4c...a21e</span>
+                    <span class="link-tag">/verify/[id]</span>
+                    <span class="link-tag">Link nguồn gốc</span>
+                  </div>
+                </div>
+                <div class="qr-wire" title="QR trỏ về /verify/[id]">
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-label="Mã QR đối chiếu chứng chỉ">
+                    <rect x="2" y="2" width="7" height="7" fill="none" stroke="#0f172a" stroke-width="2" />
+                    <rect x="4" y="4" width="3" height="3" fill="#0f172a" />
+                    <rect x="15" y="2" width="7" height="7" fill="none" stroke="#0f172a" stroke-width="2" />
+                    <rect x="17" y="4" width="3" height="3" fill="#0f172a" />
+                    <rect x="2" y="15" width="7" height="7" fill="none" stroke="#0f172a" stroke-width="2" />
+                    <rect x="4" y="17" width="3" height="3" fill="#0f172a" />
+                    <rect x="11" y="11" width="3" height="3" fill="#0f172a" />
+                    <rect x="15" y="15" width="3" height="3" fill="#0f172a" />
+                    <rect x="19" y="15" width="3" height="3" fill="#0f172a" />
+                    <rect x="15" y="19" width="7" height="3" fill="#0f172a" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="cert-card pending">
+                <div>
+                  <div class="cert-title">Chứng chỉ mới thêm hoặc vừa bị chỉnh sửa sau khi duyệt</div>
+                  <div class="cert-meta">Chưa hiện huy hiệu xác thực trên trang công khai cho tới khi Verifier duyệt lại</div>
+                  <div class="cert-badges">
+                    <span class="status-badge wait">◷ CHỜ DUYỆT (PENDING)</span>
+                    <span class="hash-pill">SHA-256 cập nhật tự động</span>
+                  </div>
+                </div>
+                <div class="qr-wire" style="font-size: 6px; color: #b45309; font-weight: 700; text-align: center;">Ẩn QR</div>
+              </div>
+
+              <div class="antitamper-note">
+                <strong>Cơ chế chống làm giả:</strong> Mọi chỉnh sửa trên bản ghi đã <code>VERIFIED</code> đều kích hoạt <strong>PostgreSQL Trigger</strong> tự động reset về <code>PENDING</code> và ghi lịch sử vào <code>verification_logs</code>.
+              </div>
+            </div>
+          </section>
+
+          <!-- M7: BLOG (BONUS) -->
+          <section class="wf-box">
+            <div class="wf-head">
+              <div class="wf-title-wrap">
+                <span class="m-tag bonus">M7</span>
+                <h2 class="wf-title">Blog &amp; Nhật ký phát triển (Khuyến khích)</h2>
+              </div>
+              <span class="wf-meta">Bảng DB: posts · /blog/[slug]</span>
+            </div>
+            <div class="blog-grid">
+              <article class="blog-card">
+                <div class="blog-title">Thiết kế cơ chế SHA-256 chống sửa minh chứng bằng PostgreSQL Trigger</div>
+                <div class="blog-meta">Kiến trúc · Bảo mật · Đọc chi tiết →</div>
+              </article>
+              <article class="blog-card">
+                <div class="blog-title">Đóng gói Next.js + PostgreSQL bằng Docker Compose đạt chuẩn tái lập</div>
+                <div class="blog-meta">DevOps · Học tập · Đọc chi tiết →</div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- FOOTER ARCHITECTURE BAR -->
+      <footer class="footer-bar">
+        <span><strong>Mobile Responsive (K5):</strong> 375px–430px không cuộn ngang</span>
+        <span><strong>Tái lập (K11):</strong> <code>docker compose up</code> + Seed</span>
+        <span><strong>Cloud Public (K1*, K2*):</strong> <code>https://ngminhtue.id.vn</code> (≤ 60s)</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
