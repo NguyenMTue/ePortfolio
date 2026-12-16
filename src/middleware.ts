@@ -1,0 +1,47 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/session";
+
+export async function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value ?? "";
+  const session = token ? await verifySessionToken(token) : null;
+
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    if (!session) {
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("next", pathname);
+      return NextResponse.redirect(loginUrl, 307);
+    }
+    if (session.role !== "ADMIN") {
+      const verifierUrl = new URL("/verifier", request.url);
+      verifierUrl.searchParams.set("error", "forbidden");
+      return NextResponse.redirect(verifierUrl, 307);
+    }
+    return NextResponse.next();
+  }
+
+  if (pathname === "/verifier" || pathname.startsWith("/verifier/")) {
+    if (!session) {
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("next", pathname);
+      return NextResponse.redirect(loginUrl, 307);
+    }
+    if (session.role !== "VERIFIER") {
+      const adminUrl = new URL("/admin", request.url);
+      adminUrl.searchParams.set("error", "forbidden");
+      return NextResponse.redirect(adminUrl, 307);
+    }
+    return NextResponse.next();
+  }
+
+  if (pathname === "/login" && session) {
+    const targetPath = session.role === "ADMIN" ? "/admin" : "/verifier";
+    return NextResponse.redirect(new URL(targetPath, request.url), 307);
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ["/admin/:path*", "/verifier/:path*", "/login"],
+};
