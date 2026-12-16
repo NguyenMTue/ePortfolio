@@ -1,0 +1,16 @@
+.git
+.gitignore
+.agents
+GLOBALRULES.md
+PLAN.md
+THETESTRULE.md
+node_modules
+.next
+out
+uploads
+.env
+.env.*
+docs
+*.log
+.DS_Store
+Thumbs.db

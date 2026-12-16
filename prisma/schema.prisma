@@ -1,0 +1,209 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  VERIFIER
+}
+
+enum SkillCategory {
+  TECHNICAL
+  SOFT_SKILL
+  LANGUAGE
+  DIGITAL_TOOL
+}
+
+enum DigitalDomain {
+  DATA_LITERACY
+  COMMUNICATION_COLLAB
+  DIGITAL_CONTENT
+  SAFETY
+  PROBLEM_SOLVING
+  AI_APPLICATION
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum VerificationAction {
+  SUBMITTED
+  EDITED_RESET_PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum ActivityType {
+  INTERNSHIP
+  WORK
+  CLUB
+  VOLUNTEER
+  UNION
+}
+
+model User {
+  id                   String            @id @default(uuid()) @db.Uuid
+  email                String            @unique
+  passwordHash         String            @map("password_hash")
+  fullName             String            @map("full_name")
+  role                 UserRole
+  isActive             Boolean           @default(true) @map("is_active")
+  createdAt            DateTime          @default(now()) @map("created_at")
+  updatedAt            DateTime          @updatedAt @map("updated_at")
+  verifiedCertificates Certificate[]     @relation("VerifiedCertificates")
+  verificationLogs     VerificationLog[] @relation("ActorLogs")
+
+  @@map("users")
+}
+
+model Profile {
+  id           String   @id @default(uuid()) @db.Uuid
+  fullName     String   @map("full_name")
+  headline     String
+  major        String
+  cohort       String
+  university   String
+  summary      String   @db.Text
+  careerGoal   String   @map("career_goal") @db.Text
+  avatarUrl    String?  @map("avatar_url")
+  cvPdfUrl     String?  @map("cv_pdf_url")
+  contactEmail String   @map("contact_email")
+  githubUrl    String?  @map("github_url")
+  linkedinUrl  String?  @map("linkedin_url")
+  websiteUrl   String?  @map("website_url")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("profile")
+}
+
+model Education {
+  id          String   @id @default(uuid()) @db.Uuid
+  school      String
+  major       String
+  cohort      String
+  periodLabel String   @map("period_label")
+  gpa         String?
+  highlights  String?  @db.Text
+  sortOrder   Int      @default(0) @map("sort_order")
+  isPublished Boolean  @default(true) @map("is_published")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("educations")
+}
+
+model Skill {
+  id            String        @id @default(uuid()) @db.Uuid
+  name          String
+  category      SkillCategory
+  digitalDomain DigitalDomain @map("digital_domain")
+  proficiency   Int
+  evidenceUrl   String?       @map("evidence_url")
+  sortOrder     Int           @default(0) @map("sort_order")
+  isPublished   Boolean       @default(true) @map("is_published")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+
+  @@map("skills")
+}
+
+model Project {
+  id           String   @id @default(uuid()) @db.Uuid
+  slug         String   @unique
+  title        String
+  problem      String   @db.Text
+  role         String
+  tools        String[]
+  result       String   @db.Text
+  demoUrl      String?  @map("demo_url")
+  repoUrl      String?  @map("repo_url")
+  thumbnailUrl String?  @map("thumbnail_url")
+  evidenceUrls String[] @map("evidence_urls")
+  featured     Boolean  @default(false)
+  sortOrder    Int      @default(0) @map("sort_order")
+  isPublished  Boolean  @default(true) @map("is_published")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("projects")
+}
+
+model Certificate {
+  id                 String             @id @default(uuid()) @db.Uuid
+  title              String
+  issuer             String
+  issueDate          DateTime           @map("issue_date") @db.Date
+  credentialCode     String?            @map("credential_code")
+  credentialUrl      String?            @map("credential_url")
+  evidenceFileUrl    String?            @map("evidence_file_url")
+  evidenceFileSha256 String?            @map("evidence_file_sha256")
+  contentSha256      String             @map("content_sha256")
+  verifiedSha256     String?            @map("verified_sha256")
+  status             VerificationStatus @default(PENDING)
+  verifiedById       String?            @map("verified_by_id") @db.Uuid
+  verifiedBy         User?              @relation("VerifiedCertificates", fields: [verifiedById], references: [id], onDelete: SetNull)
+  verifiedAt         DateTime?          @map("verified_at")
+  verifierNote       String?            @map("verifier_note") @db.Text
+  isPublished        Boolean            @default(true) @map("is_published")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+  verificationLogs   VerificationLog[]
+
+  @@map("certificates")
+}
+
+model VerificationLog {
+  id            String             @id @default(uuid()) @db.Uuid
+  certificateId String             @map("certificate_id") @db.Uuid
+  certificate   Certificate        @relation(fields: [certificateId], references: [id], onDelete: Cascade)
+  actorId       String?            @map("actor_id") @db.Uuid
+  actor         User?              @relation("ActorLogs", fields: [actorId], references: [id], onDelete: SetNull)
+  action        VerificationAction
+  previousHash  String?            @map("previous_hash")
+  newHash       String?            @map("new_hash")
+  note          String?            @db.Text
+  createdAt     DateTime           @default(now()) @map("created_at")
+
+  @@map("verification_logs")
+}
+
+model Activity {
+  id           String       @id @default(uuid()) @db.Uuid
+  title        String
+  organization String
+  activityType ActivityType @map("activity_type")
+  year         Int
+  periodLabel  String       @map("period_label")
+  description  String?      @db.Text
+  evidenceUrl  String?      @map("evidence_url")
+  sortOrder    Int          @default(0) @map("sort_order")
+  isPublished  Boolean      @default(true) @map("is_published")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  @@map("activities")
+}
+
+model Post {
+  id          String    @id @default(uuid()) @db.Uuid
+  slug        String    @unique
+  title       String
+  excerpt     String?   @db.Text
+  contentMd   String    @map("content_md") @db.Text
+  coverUrl    String?   @map("cover_url")
+  tags        String[]
+  isPublished Boolean   @default(false) @map("is_published")
+  publishedAt DateTime? @map("published_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@map("posts")
+}

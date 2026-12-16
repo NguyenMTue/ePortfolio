@@ -5,3 +5,4 @@ Tài liệu này ghi lại minh bạch toàn bộ các hạng mục có sự h�
 | Ngày | Hạng mục / Task | Công cụ AI | Phạm vi hỗ trợ | Mức độ chỉnh sửa & kiểm chứng của sinh viên |
 | :--- | :--- | :--- | :--- | :--- |
 | 16/12/2026 | Task 1.1: Khởi tạo Git, `.gitignore`, `.env.example`, Sitemap & Wireframe 01 trang Vòng 1 (`ngminhtue.id.vn`) | Antigravity CLI | Đề xuất cấu trúc Sitemap/Wireframe và tạo file cấu hình ban đầu | Sinh viên duyệt phương án kỹ thuật (Phương án A), tên miền `ngminhtue.id.vn` và kiểm tra bố cục xuất PDF nộp Vòng 1 |
+| 16/12/2026 | Task 1.2: Dựng khung Next.js 15 + TypeScript + Tailwind CSS, Prisma Schema (9 bảng), PostgreSQL Trigger chống làm giả M5, `/api/health`, `Dockerfile`/`docker-compose.yml` & GitHub Actions CI | Antigravity CLI | Tạo cấu hình dự án, lược đồ CSDL 9 bảng, Trigger SQL chống sửa chứng chỉ đã duyệt và cấu hình Docker/CI | Sinh viên kiểm tra mã nguồn, chạy xác thực Prisma/Lint/Typecheck/Build và smoke test cổng `/api/health` |
