@@ -13,6 +13,11 @@ if [ -n "$DATABASE_URL" ]; then
     echo "[entrypoint] Applying PostgreSQL anti-tamper triggers..."
     prisma db execute --file prisma/triggers.sql --schema prisma/schema.prisma
   fi
+
+  if [ -f "prisma/seed.ts" ]; then
+    echo "[entrypoint] Running idempotent seed..."
+    tsx prisma/seed.ts
+  fi
 fi
 
 echo "[entrypoint] Starting Next.js server..."

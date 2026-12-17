@@ -75,11 +75,22 @@ export async function verifySessionToken(
   }
 }
 
+function shouldUseSecureCookie(): boolean {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().toLowerCase();
+  if (siteUrl?.startsWith("http://")) {
+    return false;
+  }
+  if (siteUrl?.startsWith("https://")) {
+    return true;
+  }
+  return process.env.NODE_ENV === "production";
+}
+
 export function getSessionCookieOptions(maxAgeSeconds = 60 * 60 * 24 * 7) {
   return {
     httpOnly: true,
     sameSite: "lax" as const,
-    secure: process.env.NODE_ENV === "production",
+    secure: shouldUseSecureCookie(),
     path: "/",
     maxAge: maxAgeSeconds,
   };
