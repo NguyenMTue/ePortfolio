@@ -2,7 +2,39 @@ import type { DigitalDomainSummary } from "@/lib/portfolio-data";
 
 interface DigitalCompetencyRadarProps {
   domains: DigitalDomainSummary[];
+  variant?: "dark" | "light";
 }
+
+const RADAR_THEMES = {
+  dark: {
+    container: "rounded-2xl border border-slate-800/90 bg-slate-900/60 p-4",
+    title: "text-sm font-bold text-slate-100",
+    badge:
+      "rounded-full border border-teal-400/25 bg-teal-400/10 px-2.5 py-0.5 text-[11px] font-semibold text-teal-300",
+    gridStroke: "#334155",
+    tickFill: "#94a3b8",
+    polygonFill: "rgba(45, 212, 191, 0.2)",
+    polygonStroke: "#5eead4",
+    dotFill: "#5eead4",
+    dotStroke: "#0f172a",
+    labelFill: "#e2e8f0",
+    scoreFill: "#5eead4",
+  },
+  light: {
+    container: "rounded-xl border border-slate-200 bg-slate-50/70 p-4",
+    title: "text-sm font-bold text-slate-900",
+    badge:
+      "rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-800",
+    gridStroke: "#cbd5e1",
+    tickFill: "#475569",
+    polygonFill: "rgba(29, 78, 216, 0.18)",
+    polygonStroke: "#1d4ed8",
+    dotFill: "#1d4ed8",
+    dotStroke: "#ffffff",
+    labelFill: "#0f172a",
+    scoreFill: "#1d4ed8",
+  },
+} as const;
 
 const CENTER_X = 240;
 const CENTER_Y = 175;
@@ -33,7 +65,9 @@ function getVertexPoint(index: number, ratio: number): { x: number; y: number } 
 
 export function DigitalCompetencyRadar({
   domains,
+  variant = "dark",
 }: DigitalCompetencyRadarProps) {
+  const theme = RADAR_THEMES[variant];
   const safeDomains = domains.slice(0, 6);
   const ariaSummary = safeDomains
     .map((d) => `${d.shortLabel}: ${d.averageProficiency}%`)
@@ -45,14 +79,10 @@ export function DigitalCompetencyRadar({
   const polygonPoints = dataPoints.map((p) => `${p.x},${p.y}`).join(" ");
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+    <div className={theme.container}>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-bold text-slate-900">
-          Biểu đồ Radar 6 miền năng lực số
-        </h3>
-        <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-800">
-          TT 02/2025/TT-BGDĐT
-        </span>
+        <h3 className={theme.title}>Biểu đồ Radar 6 miền năng lực số</h3>
+        <span className={theme.badge}>TT 02/2025/TT-BGDĐT</span>
       </div>
 
       <svg
@@ -74,7 +104,7 @@ export function DigitalCompetencyRadar({
               key={level}
               points={pts}
               fill="none"
-              stroke="#cbd5e1"
+              stroke={theme.gridStroke}
               strokeWidth={1}
               strokeDasharray={level === 100 ? undefined : "3 3"}
             />
@@ -91,7 +121,7 @@ export function DigitalCompetencyRadar({
               y1={CENTER_Y}
               x2={outer.x}
               y2={outer.y}
-              stroke="#cbd5e1"
+              stroke={theme.gridStroke}
               strokeWidth={1}
             />
           );
@@ -104,7 +134,7 @@ export function DigitalCompetencyRadar({
             x={CENTER_X + 4}
             y={CENTER_Y - (MAX_RADIUS * level) / 100 + 3}
             fontSize={9}
-            fill="#475569"
+            fill={theme.tickFill}
           >
             {level}%
           </text>
@@ -114,8 +144,8 @@ export function DigitalCompetencyRadar({
         {dataPoints.length === 6 && (
           <polygon
             points={polygonPoints}
-            fill="rgba(29, 78, 216, 0.18)"
-            stroke="#1d4ed8"
+            fill={theme.polygonFill}
+            stroke={theme.polygonStroke}
             strokeWidth={2.5}
           />
         )}
@@ -127,8 +157,8 @@ export function DigitalCompetencyRadar({
             cx={pt.x}
             cy={pt.y}
             r={4}
-            fill="#1d4ed8"
-            stroke="#ffffff"
+            fill={theme.dotFill}
+            stroke={theme.dotStroke}
             strokeWidth={1.5}
           />
         ))}
@@ -147,7 +177,7 @@ export function DigitalCompetencyRadar({
               textAnchor={pos.anchor}
               fontSize={11}
               fontWeight={600}
-              fill="#0f172a"
+              fill={theme.labelFill}
             >
               <tspan x={pos.x} dy={0}>
                 {d.shortLabel}
@@ -157,7 +187,7 @@ export function DigitalCompetencyRadar({
                 dy={14}
                 fontSize={11}
                 fontWeight={700}
-                fill="#1d4ed8"
+                fill={theme.scoreFill}
               >
                 {d.averageProficiency}%
               </tspan>
