@@ -231,13 +231,13 @@ npm run dev
 
 | Hạng mục | Thông tin triển khai |
 | :--- | :--- |
-| **Nền tảng chạy ứng dụng** | Triển khai Cloud công khai qua Render Free / Koyeb (Docker Web Service) hoặc Vercel; hỗ trợ chạy độc lập qua `Dockerfile` + `docker-compose.yml` |
-| **Nền tảng cơ sở dữ liệu** | PostgreSQL 16 (Neon Free Serverless PostgreSQL trên Cloud; `postgres:16-alpine` khi chạy Docker Compose local) |
-| **Hình thức triển khai** | Build trực tiếp từ GitHub repository qua `Dockerfile` multi-stage (`output: "standalone"`) |
-| **Runtime, phiên bản chính** | Node.js `22` (`node:22-alpine`), Next.js `15.5`, React `19`, Prisma ORM `6.19`, PostgreSQL `16` |
+| **Nền tảng chạy ứng dụng** | Vercel Hobby (Free) gắn trực tiếp tên miền `https://ngminhtue.id.vn` (tự động cấp SSL/HTTPS); hỗ trợ tái lập độc lập bằng `Dockerfile` + `docker-compose.yml` (Checklist K11) |
+| **Nền tảng cơ sở dữ liệu** | Neon Free Serverless PostgreSQL 16 (Cloud); `postgres:16-alpine` (khi chạy Docker Compose local) |
+| **Hình thức triển khai** | Build trực tiếp từ GitHub repository trên Vercel (Next.js native serverless adapter) và đóng gói Docker multi-stage standalone (`output: "standalone"` khi không có biến `VERCEL`) |
+| **Runtime, phiên bản chính** | Node.js `22`, Next.js `15.5`, React `19`, Prisma ORM `6.19`, PostgreSQL `16`, Cloudinary Free (`STORAGE_DRIVER=cloudinary` trên Cloud) |
 | **Biến môi trường** *(chỉ tên biến, không ghi giá trị)* | `DATABASE_URL`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `APP_PORT`, `DB_PORT`, `AUTH_JWT_SECRET`, `NEXT_PUBLIC_SITE_URL`, `STORAGE_DRIVER`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_VERIFIER_EMAIL`, `SEED_VERIFIER_PASSWORD`, `DEMO_RESET_SECRET` |
-| **Khởi tạo cơ sở dữ liệu** | `npm run db:push` (tạo 9 bảng từ `prisma/schema.prisma`) → `npm run db:trigger` (cài Trigger `prisma/triggers.sql`) → `npm run db:seed` (`prisma/seed.ts`); tự động chạy qua `scripts/docker-entrypoint.sh` khi dùng Docker |
-| **Giới hạn gói đang dùng** | Gói miễn phí Render/Koyeb có thể sleep sau ~15 phút không có truy cập; thời gian cold start đo thực tế đảm bảo **≤ 60 giây** ở lần truy cập đầu (tiêu chí K1); Neon Free giới hạn dung lượng lưu trữ 0.5 GB và auto-suspend khi idle |
+| **Khởi tạo cơ sở dữ liệu** | Chạy 1 lần với Neon Direct URL: `npm run db:push` → `npm run db:trigger` → `npm run db:seed`; với Docker local tự động chạy qua `scripts/docker-entrypoint.sh` |
+| **Giới hạn gói đang dùng** | Vercel Hobby Free: không sleep 15 phút (cold start serverless ~1–3s, đảm bảo **≤ 60 giây** theo K1), giới hạn request body upload 4.5 MB/lần (CV PDF hiện tại ~298 KB); Neon Free: 0.5 GB lưu trữ và auto-suspend sau 5 phút idle (khởi động lại ~1–2s); Cloudinary Free: 25 credits/tháng (đã bật *Allow delivery of PDF and ZIP files*) |
 | **Khôi phục dữ liệu demo** | **Cách 1 (trên Web):** Đăng nhập `/admin` và bấm nút **“Khôi phục dữ liệu demo”** (xác nhận 2 bước, gọi `POST /api/admin/reset-demo`).<br>**Cách 2 (CLI / Docker):** Chạy `docker compose exec app npm run db:reset-demo` (hoặc `npm run db:reset-demo`). Cả 2 cách đều giữ nguyên tài khoản trong bảng `users`. |
 
 ---
