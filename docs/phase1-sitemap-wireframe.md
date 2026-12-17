@@ -91,7 +91,20 @@ flowchart TD
 
 ---
 
-## 5. Checklist chuẩn bị dữ liệu thật của sinh viên (Checklist `K4`, `K13`)
+## 5. Thiết kế Giao diện Split-Screen & File nộp Vòng 1 (Checklist `K3`)
+
+* **Phong cách tham chiếu:** Split-Screen 2 cột lấy cảm hứng từ `brittanychiang.com/#projects`:
+  * **Cột trái cố định (`Sticky Sidebar` ~42% desktop):** Định danh số **M1** (Ảnh, Họ tên, Vai trò, nút **Tải CV PDF**), menu điều hướng **Scroll-Spy** vạch ngang active theo vị trí cuộn tới đủ **M1–M7**, kênh liên hệ an toàn (ẩn CCCD/SĐT/địa chỉ nhà theo `K13`) và sơ đồ phân quyền 3 vai trò (`GUEST`, `ADMIN`, `VERIFIER`). Trên mobile (`375px–430px`), cột này tự gộp lên đầu trang theo chuẩn `K5`.
+  * **Cột phải cuộn nội dung (~58% desktop):** Trình bày **M1** (Giới thiệu & Mục tiêu), **M2 & M6** (Học vấn & Hoạt động dạng timeline 2 cột *Experience*), **M3** (Radar 6 miền năng lực số Thông tư 02/2025/TT-BGDĐT), **M4** (03 dự án thật dạng thẻ ngang `#projects` kèm *Vấn đề → Kết quả* và pill công nghệ màu teal), **M5** (Chứng chỉ xác thực `SHA-256` + mã QR) và **M7** (Blog kỹ thuật).
+  * **Bảng màu:** Nền Deep Navy (`#0f172a`) kết hợp điểm nhấn Teal (`#5eead4` / `#2dd4bf`), đồng thời hỗ trợ chế độ **Nền sáng (`?theme=light`)** để in giấy đen trắng rõ nét.
+* **Bộ file phác thảo Vòng 1 sẵn sàng nộp Form:**
+  * Mã nguồn HTML tương tác: [`docs/wireframe-vong1.html`](./wireframe-vong1.html)
+  * Bản PDF 01 trang A4 (Dark Navy/Teal): [`docs/PhacThao_Wireframe_Vong1_ngminhtue.pdf`](./PhacThao_Wireframe_Vong1_ngminhtue.pdf)
+  * Bản PDF 01 trang A4 (Light Print): [`docs/PhacThao_Wireframe_Vong1_ngminhtue_LightPrint.pdf`](./PhacThao_Wireframe_Vong1_ngminhtue_LightPrint.pdf)
+
+---
+
+## 6. Checklist chuẩn bị dữ liệu thật của sinh viên (Checklist `K4`, `K13`)
 
 > **Lưu ý an toàn thông tin (`K13`):** Tuyệt đối không đưa số CCCD, địa chỉ nhà chi tiết hay tài liệu chứa thông tin cá nhân nhạy cảm lên website hoặc Git repo.
 

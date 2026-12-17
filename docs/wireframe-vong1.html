@@ -3,26 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wireframe Vòng 1 — e-Portfolio 2026 (ngminhtue.id.vn)</title>
+  <title>Phác thảo Cấu trúc &amp; Wireframe Vòng 1 — ngminhtue.id.vn (Brittany Chiang Style)</title>
   <style>
     :root {
-      --bg-canvas: #eef2f6;
-      --paper: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --subtle: #64748b;
-      --line: #cbd5e1;
+      --outer-bg: #020617;
+      --bg: #0f172a;
+      --bg-glow: rgba(45, 212, 191, 0.14);
+      --bg-glow-blue: rgba(29, 78, 216, 0.18);
+      --card: rgba(30, 41, 59, 0.62);
+      --card-solid: #162238;
+      --card-border: rgba(148, 163, 184, 0.18);
+      --line-soft: rgba(148, 163, 184, 0.14);
+      --ink: #e2e8f0;
+      --ink-strong: #f8fafc;
+      --body: #94a3b8;
+      --muted: #64748b;
+      --teal: #5eead4;
+      --teal-strong: #2dd4bf;
+      --teal-bg: rgba(45, 212, 191, 0.12);
+      --teal-border: rgba(94, 234, 212, 0.3);
+      --teal-btn-text: #042f2e;
+      --amber: #fcd34d;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(252, 211, 77, 0.32);
+      --grid-stroke: #334155;
+      --radar-fill: rgba(45, 212, 191, 0.22);
+      --bar-track: rgba(148, 163, 184, 0.18);
+      --shadow: 0 20px 50px rgba(2, 6, 23, 0.65);
+    }
+
+    body.light-print {
+      --outer-bg: #e2e8f0;
+      --bg: #ffffff;
+      --bg-glow: rgba(15, 118, 110, 0.05);
+      --bg-glow-blue: rgba(15, 118, 110, 0.03);
+      --card: #f8fafc;
+      --card-solid: #f1f5f9;
+      --card-border: #cbd5e1;
       --line-soft: #e2e8f0;
-      --surface: #f8fafc;
-      --blue: #1d4ed8;
-      --blue-soft: #eff6ff;
-      --blue-border: #bfdbfe;
-      --green: #047857;
-      --green-soft: #ecfdf5;
-      --green-border: #a7f3d0;
+      --ink: #0f172a;
+      --ink-strong: #020617;
+      --body: #334155;
+      --muted: #475569;
+      --teal: #0f766e;
+      --teal-strong: #0d9488;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+      --teal-btn-text: #ffffff;
       --amber: #b45309;
-      --amber-soft: #fffbeb;
+      --amber-bg: #fffbeb;
       --amber-border: #fde68a;
+      --grid-stroke: #cbd5e1;
+      --radar-fill: rgba(15, 118, 110, 0.18);
+      --bar-track: #e2e8f0;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
     }
 
     * {
@@ -32,62 +66,85 @@
     }
 
     body {
-      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg-canvas);
+      font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--outer-bg);
       color: var(--ink);
-      line-height: 1.32;
+      line-height: 1.28;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Action toolbar (hidden when printing to PDF) */
+    code {
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    /* Interactive Toolbar (hidden when printing / exporting PDF) */
     .no-print {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: #0f172a;
-      color: #f8fafc;
+      background: #020617;
+      color: #e2e8f0;
+      border-bottom: 1px solid #1e293b;
       padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 1px solid #334155;
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
-    .no-print .toolbar-meta {
+    .toolbar-meta {
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
 
-    .no-print .toolbar-meta strong {
-      font-size: 14px;
-      color: #ffffff;
+    .toolbar-meta strong {
+      font-size: 13.5px;
+      color: #5eead4;
     }
 
-    .no-print .toolbar-meta span {
+    .toolbar-meta span {
       font-size: 11.5px;
-      color: #cbd5e1;
+      color: #94a3b8;
     }
 
-    .print-btn {
-      background: #2563eb;
-      color: #ffffff;
-      border: 1px solid #60a5fa;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-toolbar {
+      border-radius: 7px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
     }
 
-    .print-btn:hover {
-      background: #1d4ed8;
+    .btn-toolbar:hover {
+      border-color: #5eead4;
+      color: #5eead4;
     }
 
-    /* Single A4 Sheet */
+    .btn-toolbar.primary {
+      background: #5eead4;
+      border-color: #5eead4;
+      color: #042f2e;
+    }
+
+    .btn-toolbar.primary:hover {
+      background: #2dd4bf;
+    }
+
+    /* Single A4 Page Canvas */
     .a4-wrapper {
       padding: 16px;
       display: flex;
@@ -96,671 +153,783 @@
 
     .a4-sheet {
       width: 210mm;
-      height: 281mm;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      height: 297mm;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(460px circle at 14% 12%, var(--bg-glow), transparent 72%),
+        radial-gradient(480px circle at 88% 84%, var(--bg-glow-blue), transparent 75%);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
       padding: 5.5mm 6.5mm;
       display: flex;
       flex-direction: column;
-      gap: 4.5px;
+      gap: 5px;
       overflow: hidden;
+      position: relative;
     }
 
-    /* Header blueprint bar */
-    .header-bar {
+    /* 1. Top Competition Header Strip */
+    .top-strip {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      padding: 6px 9px;
-      background: var(--ink);
-      color: #ffffff;
-      border-radius: 5px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
     }
 
-    .header-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .header-kicker {
-      font-size: 8px;
+    .top-kicker {
+      font-size: 7.4px;
+      font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #93c5fd;
-      font-weight: 700;
+      color: var(--teal);
     }
 
-    .header-title {
-      font-size: 11.5px;
-      font-weight: 700;
+    .top-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-strong);
       letter-spacing: -0.01em;
     }
 
-    .header-right {
+    .top-right {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 3px;
+      gap: 2px;
+      flex-shrink: 0;
     }
 
     .domain-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: #1e293b;
-      border: 1px solid #38bdf8;
-      color: #e0f2fe;
-      padding: 2px 7px;
+      padding: 1.5px 7px;
       border-radius: 999px;
-      font-size: 9px;
+      font-size: 8.2px;
       font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
     }
 
-    .stack-pill {
-      font-size: 7.5px;
-      color: #cbd5e1;
-      font-weight: 500;
-    }
-
-    /* Sitemap & RBAC strip */
-    .sitemap-strip {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr 1fr;
-      gap: 5px;
-    }
-
-    .role-node {
-      border: 1px dashed var(--line);
-      background: var(--surface);
-      border-radius: 4px;
-      padding: 4px 6px;
-      font-size: 7.5px;
-    }
-
-    .role-node.public {
-      border-color: var(--blue-border);
-      background: var(--blue-soft);
-    }
-
-    .role-node.admin {
-      border-color: var(--line);
-      background: var(--surface);
-    }
-
-    .role-node.verifier {
-      border-color: var(--green-border);
-      background: var(--green-soft);
-    }
-
-    .role-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 700;
-      font-size: 8px;
-      margin-bottom: 1.5px;
-    }
-
-    .role-badge {
+    .stack-caption {
       font-size: 7px;
-      padding: 0.5px 4px;
-      border-radius: 3px;
-      background: #ffffff;
-      border: 1px solid var(--line);
-      color: var(--ink);
-    }
-
-    .role-desc {
-      color: var(--muted);
-      font-size: 7.2px;
-      line-height: 1.25;
-    }
-
-    /* Wireframe Section Box */
-    .wf-box {
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 4.5px 6px;
-      background: var(--paper);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .wf-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      border-bottom: 1px dashed var(--line-soft);
-      padding-bottom: 3px;
-    }
-
-    .wf-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .m-tag {
-      display: inline-block;
-      font-size: 7.5px;
-      font-weight: 800;
-      color: #ffffff;
-      background: var(--blue);
-      padding: 1px 4.5px;
-      border-radius: 3px;
-      letter-spacing: 0.02em;
-    }
-
-    .m-tag.bonus {
-      background: #475569;
-    }
-
-    .wf-title {
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--ink);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-
-    .wf-meta {
-      font-size: 7px;
-      color: var(--subtle);
+      color: var(--body);
       font-weight: 600;
     }
 
-    /* M1 Hero Profile Card */
-    .m1-grid {
+    /* 2. Brittany Chiang Split-Screen 2-Column Body */
+    .split-body {
       display: grid;
-      grid-template-columns: 52px 1fr auto;
+      grid-template-columns: 35.5% 1fr;
       gap: 8px;
-      align-items: center;
-    }
-
-    .avatar-wire {
-      width: 52px;
-      height: 52px;
-      border: 1.5px dashed #94a3b8;
-      border-radius: 8px;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 7px;
-      color: var(--subtle);
-      text-align: center;
-      font-weight: 600;
-    }
-
-    .m1-info h2 {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .m1-sub {
-      font-size: 8px;
-      font-weight: 600;
-      color: var(--blue);
-      margin-bottom: 2px;
-    }
-
-    .m1-summary {
-      font-size: 7.6px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      align-items: center;
-    }
-
-    .chip {
-      font-size: 7px;
-      padding: 1px 5px;
-      border-radius: 3px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .chip.privacy {
-      border-style: dashed;
-      color: var(--subtle);
-      font-weight: 500;
-    }
-
-    .cv-cta {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .btn-wire {
-      background: var(--blue);
-      color: #ffffff;
-      font-size: 8px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 4px;
-      border: 1px solid #1e40af;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .cv-note {
-      font-size: 6.8px;
-      color: var(--subtle);
-    }
-
-    /* Main 2-column dashboard grid */
-    .dash-grid {
-      display: grid;
-      grid-template-columns: 44% 1fr;
-      gap: 5.5px;
       flex: 1;
       min-height: 0;
     }
 
-    .col-stack {
+    /* LEFT STICKY SIDEBAR BLUEPRINT */
+    .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 4.5px;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 6.5px 7.5px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
       min-height: 0;
     }
 
-    /* M2 Timeline */
-    .timeline {
+    .sidebar-tag-row {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-left: 8px;
-      border-left: 1.5px solid var(--blue-border);
-      margin-left: 3px;
-    }
-
-    .tl-item {
-      position: relative;
-      font-size: 7.5px;
-    }
-
-    .tl-item::before {
-      content: "";
-      position: absolute;
-      left: -12px;
-      top: 3px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--blue);
-      border: 1px solid #ffffff;
-    }
-
-    .tl-head {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .tl-period {
-      color: var(--blue);
-      font-size: 7px;
-      font-weight: 700;
-    }
-
-    .tl-desc {
-      color: var(--muted);
-      font-size: 7.2px;
-    }
-
-    /* M3 Radar + 6 domains */
-    .m3-wrap {
-      display: grid;
-      grid-template-columns: 142px 1fr;
-      gap: 6px;
       align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 3px;
     }
 
-    .radar-box {
-      border: 1px dashed var(--line);
+    .wire-tag {
+      font-size: 6.8px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      padding: 1px 5px;
       border-radius: 4px;
-      background: var(--surface);
-      padding: 2px;
+    }
+
+    .wire-subtag {
+      font-size: 6.8px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .identity-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+
+    .avatar-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--teal-bg);
+      border: 1.5px dashed var(--teal-border);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 11px;
+      line-height: 1;
     }
 
-    .radar-caption {
-      font-size: 6.6px;
-      color: var(--subtle);
+    .avatar-box span {
+      font-size: 6px;
       font-weight: 600;
-      margin-top: -2px;
+      color: var(--body);
+      margin-top: 2px;
     }
 
-    .domain-list {
+    .id-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-strong);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .id-role {
+      font-size: 8.2px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-top: 1.5px;
+    }
+
+    .id-school {
+      font-size: 7.2px;
+      color: var(--body);
+      margin-top: 1px;
+    }
+
+    .id-bio {
+      font-size: 7.3px;
+      color: var(--body);
+      line-height: 1.32;
+      margin-bottom: 5px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .btn-cv {
+      background: var(--teal-strong);
+      color: var(--teal-btn-text);
+      font-size: 7.5px;
+      font-weight: 800;
+      padding: 3.5px 7px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .btn-cv-ghost {
+      border: 1px solid var(--card-border);
+      color: var(--ink);
+      font-size: 7px;
+      font-weight: 600;
+      padding: 3px 6px;
+      border-radius: 5px;
+    }
+
+    /* Brittany Chiang Line-Indicator Scroll-Spy Nav */
+    .spy-nav {
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 4.5px 0;
       display: flex;
       flex-direction: column;
       gap: 2.5px;
     }
 
-    .domain-row {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .domain-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 7px;
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .bar-track {
-      height: 4px;
-      background: var(--line-soft);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--blue);
-      border-radius: 999px;
-    }
-
-    .skill-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3px;
-      margin-top: 2px;
-    }
-
-    .skill-pill {
-      font-size: 6.8px;
-      padding: 1px 4px;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      background: var(--surface);
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* M6 Activities */
-    .act-list {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .act-row {
-      display: grid;
-      grid-template-columns: 32px 1fr;
-      gap: 5px;
-      align-items: start;
-      font-size: 7.4px;
-      padding: 2.5px 4px;
-      border-radius: 3px;
-      background: var(--surface);
-      border: 1px solid var(--line-soft);
-    }
-
-    .year-badge {
-      font-size: 7px;
-      font-weight: 800;
-      color: var(--blue);
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-border);
-      text-align: center;
-      padding: 1px 0;
-      border-radius: 3px;
-    }
-
-    .act-title {
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .act-sub {
-      color: var(--muted);
-      font-size: 7px;
-    }
-
-    /* M4 Projects */
-    .proj-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 3.5px;
-    }
-
-    .proj-card {
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 3.5px 5.5px;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .proj-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .proj-name {
-      font-size: 7.9px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .proj-role {
-      font-size: 6.6px;
-      font-weight: 700;
-      color: var(--blue);
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-border);
-      padding: 0.5px 4px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-
-    .proj-points {
-      font-size: 6.9px;
-      color: var(--muted);
-      line-height: 1.24;
-    }
-
-    .proj-points b {
-      color: var(--ink);
-    }
-
-    .proj-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3px;
-      margin-top: 1px;
-    }
-
-    .link-tag {
+    .spy-title {
       font-size: 6.7px;
-      padding: 0.5px 4px;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      background: #ffffff;
-      color: var(--blue);
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1px;
     }
 
-    /* M5 Certificates & Anti-tamper */
-    .cert-list {
+    .spy-item {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .cert-card {
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 4px 6px;
-      display: grid;
-      grid-template-columns: 1fr auto;
+      align-items: center;
       gap: 6px;
-      align-items: center;
-      background: #ffffff;
-    }
-
-    .cert-card.verified {
-      border-left: 3px solid var(--green);
-      background: #f8fffc;
-    }
-
-    .cert-card.pending {
-      border-left: 3px solid var(--amber);
-      background: #fffdf7;
-    }
-
-    .cert-title {
-      font-size: 7.8px;
+      font-size: 7.2px;
       font-weight: 700;
-      color: var(--ink);
-    }
-
-    .cert-meta {
-      font-size: 6.9px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: var(--muted);
-      margin: 1px 0 2px;
     }
 
-    .cert-badges {
+    .spy-line {
+      height: 1.5px;
+      width: 14px;
+      background: var(--muted);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .spy-item.active {
+      color: var(--ink-strong);
+    }
+
+    .spy-item.active .spy-line {
+      width: 26px;
+      background: var(--teal);
+    }
+
+    /* Sitemap & 3-Role RBAC Diagram */
+    .sitemap-box {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .rb-card {
+      border: 1px dashed var(--card-border);
+      background: var(--card-solid);
+      border-radius: 5px;
+      padding: 3.5px 5.5px;
+    }
+
+    .rb-card.accent {
+      border-color: var(--teal-border);
+    }
+
+    .rb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 7.2px;
+      font-weight: 800;
+      color: var(--ink-strong);
+      margin-bottom: 1px;
+    }
+
+    .rb-badge {
+      font-size: 6.4px;
+      font-weight: 700;
+      padding: 0.5px 4px;
+      border-radius: 3px;
+      color: var(--teal);
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+    }
+
+    .rb-text {
+      font-size: 6.8px;
+      color: var(--body);
+      line-height: 1.25;
+    }
+
+    .tamper-box {
+      border-radius: 5px;
+      padding: 3.5px 5.5px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      font-size: 6.7px;
+      color: var(--ink);
+      line-height: 1.26;
+    }
+
+    .tamper-box strong {
+      color: var(--amber);
+    }
+
+    .contact-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 3px;
-      align-items: center;
+      padding-top: 2px;
     }
 
-    .status-badge {
-      font-size: 6.7px;
+    .c-chip {
+      font-size: 6.6px;
+      font-weight: 600;
+      color: var(--ink);
+      border: 1px solid var(--card-border);
+      background: var(--card-solid);
+      padding: 1.5px 4.5px;
+      border-radius: 4px;
+    }
+
+    .c-chip.k13 {
+      border-style: dashed;
+      color: var(--teal);
+      border-color: var(--teal-border);
+      background: var(--teal-bg);
+    }
+
+    /* RIGHT SCROLLABLE CONTENT COLUMN */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      min-height: 0;
+    }
+
+    .sec-box {
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      padding: 6px 7.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid var(--line-soft);
+      padding-bottom: 2.5px;
+    }
+
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4.5px;
+    }
+
+    .m-pill {
+      font-size: 6.8px;
       font-weight: 800;
       padding: 1px 4.5px;
       border-radius: 3px;
+      color: var(--teal-btn-text);
+      background: var(--teal-strong);
+      letter-spacing: 0.03em;
     }
 
-    .status-badge.ok {
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid var(--green-border);
+    .m-pill.bonus {
+      background: var(--muted);
+      color: #ffffff;
     }
 
-    .status-badge.wait {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 1px solid var(--amber-border);
+    .sec-title {
+      font-size: 8.2px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-strong);
     }
 
-    .hash-pill {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 6.6px;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 0.5px 4px;
-      border-radius: 3px;
+    .sec-meta {
+      font-size: 6.7px;
+      color: var(--muted);
+      font-weight: 600;
     }
 
-    .qr-wire {
-      width: 30px;
-      height: 30px;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      background: #ffffff;
+    /* M1 Narrative */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .about-card {
+      background: var(--card-solid);
+      border: 1px solid var(--line-soft);
+      border-radius: 5px;
+      padding: 3.5px 5px;
+      font-size: 6.9px;
+      color: var(--body);
+      line-height: 1.28;
+    }
+
+    .about-card strong {
+      color: var(--ink-strong);
+      display: block;
+      font-size: 7px;
+      margin-bottom: 1px;
+    }
+
+    /* M2 + M6 Experience-Style Rows */
+    .exp-list {
       display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 6px;
+      align-items: start;
+      padding: 2.5px 4px;
+      border-radius: 5px;
+      background: var(--card-solid);
+      border: 1px solid var(--line-soft);
+    }
+
+    .exp-time {
+      font-size: 6.7px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding-top: 1px;
+    }
+
+    .exp-body-title {
+      font-size: 7.4px;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .exp-body-title span {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .exp-body-desc {
+      font-size: 6.7px;
+      color: var(--body);
+      line-height: 1.24;
+    }
+
+    /* M3 6 Digital Domains Radar + Bars */
+    .m3-grid {
+      display: grid;
+      grid-template-columns: 122px 1fr;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .radar-wrap {
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      background: var(--card-solid);
+      border: 1px solid var(--line-soft);
+      border-radius: 5px;
       padding: 2px;
     }
 
-    .antitamper-note {
-      font-size: 6.9px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px dashed var(--line);
-      border-radius: 3px;
-      padding: 2.5px 5px;
+    .radar-grid {
+      fill: none;
+      stroke: var(--grid-stroke);
+      stroke-width: 0.9;
     }
 
-    /* M7 Blog */
-    .blog-grid {
+    .radar-axis {
+      stroke: var(--grid-stroke);
+      stroke-width: 0.7;
+    }
+
+    .radar-area {
+      fill: var(--radar-fill);
+      stroke: var(--teal-strong);
+      stroke-width: 1.6;
+    }
+
+    .radar-dot {
+      fill: var(--teal);
+      stroke: var(--bg);
+      stroke-width: 1;
+    }
+
+    .radar-lbl {
+      font-size: 6.1px;
+      font-weight: 700;
+      fill: var(--ink);
+    }
+
+    .domain-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 6px;
+    }
+
+    .dom-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+    }
+
+    .dom-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 6.7px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dom-top b {
+      color: var(--teal);
+    }
+
+    .dom-track {
+      height: 3.5px;
+      border-radius: 999px;
+      background: var(--bar-track);
+      overflow: hidden;
+    }
+
+    .dom-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--teal-strong);
+    }
+
+    /* M4 Projects (Brittany Chiang #projects Horizontal Cards) */
+    .proj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .proj-card {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 7px;
+      padding: 6px 7px;
+      border-radius: 6px;
+      background: var(--card-solid);
+      border: 1px solid var(--line-soft);
+      align-items: center;
+    }
+
+    .proj-links {
+      font-size: 6.1px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-family: "Cascadia Code", Consolas, monospace;
+    }
+
+    .proj-preview {
+      border-radius: 4px;
+      border: 1px solid var(--teal-border);
+      background: var(--teal-bg);
+      padding: 4px 3.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .proj-preview-kicker {
+      font-size: 5.9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+    }
+
+    .proj-preview-stat {
+      font-size: 7px;
+      font-weight: 800;
+      color: var(--ink-strong);
+      line-height: 1.15;
+    }
+
+    .proj-preview-role {
+      font-size: 6px;
+      color: var(--body);
+    }
+
+    .proj-title {
+      font-size: 7.7px;
+      font-weight: 800;
+      color: var(--ink-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .proj-arrow {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .proj-desc {
+      font-size: 6.7px;
+      color: var(--body);
+      line-height: 1.24;
+      margin: 1px 0 2.5px;
+    }
+
+    .proj-desc strong {
+      color: var(--ink);
+    }
+
+    .teal-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5px;
+    }
+
+    .t-pill {
+      font-size: 6.1px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      padding: 0.8px 4.5px;
+      border-radius: 999px;
+    }
+
+    /* M5 Certificates + QR */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 4.5px;
+    }
+
+    .cert-card {
+      border-radius: 5px;
+      padding: 3.5px 5px;
+      background: var(--card-solid);
+      border: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .cert-card.verified {
+      border-color: var(--teal-border);
+    }
+
+    .cert-card.pending {
+      border-color: var(--amber-border);
+    }
+
+    .cert-badge {
+      display: inline-block;
+      font-size: 6.2px;
+      font-weight: 800;
+      padding: 0.8px 4.5px;
+      border-radius: 999px;
+      margin-bottom: 1.5px;
+    }
+
+    .cert-badge.ok {
+      color: var(--teal);
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+    }
+
+    .cert-badge.wait {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+    }
+
+    .cert-name {
+      font-size: 7px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      line-height: 1.2;
+    }
+
+    .cert-hash {
+      font-size: 6.2px;
+      color: var(--muted);
+      font-family: "Cascadia Code", Consolas, monospace;
+      margin-top: 1px;
+    }
+
+    .qr-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* M7 Writing / Blog */
+    .blog-list {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4.5px;
     }
 
-    .blog-card {
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 4px 5.5px;
-      background: var(--surface);
+    .blog-row {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 5px;
+      border-radius: 5px;
+      background: var(--card-solid);
+      border: 1px solid var(--line-soft);
     }
 
-    .blog-title {
-      font-size: 7.4px;
+    .blog-yr {
+      font-size: 6.5px;
+      font-weight: 800;
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .blog-ttl {
+      font-size: 6.7px;
       font-weight: 700;
       color: var(--ink);
+      line-height: 1.2;
     }
 
-    .blog-meta {
-      font-size: 6.7px;
-      color: var(--subtle);
-    }
-
-    /* Footer bar */
-    .footer-bar {
+    /* 3. Bottom Architecture Footer */
+    .foot-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      padding: 4px 7px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      font-size: 7px;
-      color: var(--muted);
-      font-weight: 600;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3.5px 8px;
+      border-radius: 5px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      font-size: 6.9px;
+      color: var(--body);
     }
 
-    .footer-bar strong {
-      color: var(--ink);
+    .foot-bar strong {
+      color: var(--teal);
     }
 
     @page {
       size: A4 portrait;
-      margin: 8mm;
+      margin: 0;
     }
 
     @media print {
       body {
-        background: #ffffff;
+        background: var(--bg);
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -774,11 +943,10 @@
       }
 
       .a4-sheet {
-        width: 100%;
-        height: 280mm;
+        width: 210mm;
+        height: 297mm;
         border: none;
         box-shadow: none;
-        padding: 0;
         page-break-after: avoid;
       }
     }
@@ -787,301 +955,350 @@
 <body>
   <div class="no-print">
     <div class="toolbar-meta">
-      <strong>Wireframe 01 trang (Nộp Vòng 1 — e-Portfolio 2026 Bảng A)</strong>
-      <span>Tên miền: https://ngminhtue.id.vn · Mở in và chọn: Save as PDF · Khổ giấy A4 · Lề Minimum/None · Bật Background graphics</span>
+      <strong>Phác thảo Cấu trúc &amp; Wireframe 01 trang (Vòng 1 · Checklist K3) — Phong cách Brittany Chiang</strong>
+      <span>Split-Screen Deep Navy (#0f172a) &amp; Teal (#5eead4) · Hỗ trợ chuyển đổi Nền sáng để in giấy đen trắng</span>
     </div>
-    <button type="button" class="print-btn" onclick="window.print()">In / Lưu PDF (1 trang A4)</button>
+    <div class="toolbar-actions">
+      <button type="button" id="themeToggleBtn" class="btn-toolbar" onclick="toggleTheme()">
+        Đổi sang Nền sáng (In giấy)
+      </button>
+      <button type="button" class="btn-toolbar primary" onclick="window.print()">
+        In / Lưu PDF (1 trang A4)
+      </button>
+    </div>
   </div>
 
   <div class="a4-wrapper">
-    <main class="a4-sheet" aria-label="Wireframe Dashboard e-Portfolio ngminhtue.id.vn">
-      <!-- HEADER BLUEPRINT -->
-      <header class="header-bar">
-        <div class="header-left">
-          <div class="header-kicker">Phác thảo Cấu trúc &amp; Wireframe Vòng 1 (K3) · Bảng A – Cá nhân có Cơ sở dữ liệu</div>
-          <div class="header-title">e-PORTFOLIO ĐỊNH DANH SỐ — NGUYỄN MINH TUỆ (ĐH SƯ PHẠM KỸ THUẬT – ĐHĐN)</div>
+    <main class="a4-sheet" aria-label="Wireframe e-Portfolio ngminhtue.id.vn phong cách Split-Screen">
+      <!-- 1. TOP COMPETITION HEADER STRIP -->
+      <header class="top-strip">
+        <div>
+          <div class="top-kicker">Phác thảo Cấu trúc &amp; Wireframe 01 trang (Vòng 1 · K3) · Bảng A – Cá nhân có CSDL</div>
+          <div class="top-title">e-PORTFOLIO ĐỊNH DANH SỐ — NGUYỄN MINH TUỆ (ĐH SƯ PHẠM KỸ THUẬT – ĐHĐN)</div>
         </div>
-        <div class="header-right">
+        <div class="top-right">
           <div class="domain-pill">HTTPS · https://ngminhtue.id.vn</div>
-          <div class="stack-pill">Next.js (TypeScript) · Prisma · PostgreSQL · Docker · Vercel</div>
+          <div class="stack-caption">Next.js 15 · TypeScript · Prisma · PostgreSQL 16 · Vercel · Docker</div>
         </div>
       </header>
 
-      <!-- SITEMAP & RBAC ARCHITECTURE -->
-      <section class="sitemap-strip" aria-label="Sitemap và Phân quyền 3 vai trò">
-        <div class="role-node public">
-          <div class="role-head">
-            <span>1. GUEST (Công khai — Không đăng nhập)</span>
-            <span class="role-badge">GET</span>
-          </div>
-          <div class="role-desc">
-            <strong>Dashboard / (M1–M7 động từ DB)</strong> · /projects/[slug] · /blog/[slug] · <strong>/verify/[id]</strong> (QR &amp; SHA-256)
-          </div>
-        </div>
-        <div class="role-node admin">
-          <div class="role-head">
-            <span>2. ADMIN (/admin — Quản trị viên)</span>
-            <span class="role-badge">bcryptjs + JWT</span>
-          </div>
-          <div class="role-desc">
-            CRUD toàn bộ M1–M7 · Upload CV PDF &amp; ảnh · Reset dữ liệu demo · <em>Không được tự duyệt M5</em>
-          </div>
-        </div>
-        <div class="role-node verifier">
-          <div class="role-head">
-            <span>3. VERIFIER (/verifier — Người xác thực)</span>
-            <span class="role-badge">RBAC</span>
-          </div>
-          <div class="role-desc">
-            Đối chiếu link/file gốc hàng chờ <strong>PENDING</strong> → Bấm <strong>VERIFIED / REJECTED</strong> · Khóa hash SHA-256
-          </div>
-        </div>
-      </section>
+      <!-- 2. BRITTANY CHIANG SPLIT-SCREEN 2-COLUMN BODY -->
+      <div class="split-body">
+        <!-- LEFT STICKY SIDEBAR BLUEPRINT -->
+        <aside class="sidebar" aria-label="Cột trái cố định: Định danh M1, Scroll-Spy và Sơ đồ phân quyền">
+          <div>
+            <div class="sidebar-tag-row">
+              <span class="wire-tag">Sticky Sidebar · 42% Desktop</span>
+              <span class="wire-subtag">Mobile: Gộp lên đầu (K5)</span>
+            </div>
 
-      <!-- M1: PROFILE HERO CARD -->
-      <section class="wf-box" aria-label="M1 Giới thiệu và định danh">
-        <div class="wf-head">
-          <div class="wf-title-wrap">
-            <span class="m-tag">M1</span>
-            <h1 class="wf-title">Giới thiệu &amp; Định danh số (Profile Hero Card)</h1>
-          </div>
-          <span class="wf-meta">Bảng DB: profile · Dữ liệu động 100%</span>
-        </div>
-        <div class="m1-grid">
-          <div class="avatar-wire">Ảnh chân dung<br />(1:1)</div>
-          <div class="m1-info">
-            <h2>Nguyễn Minh Tuệ — Backend Developer Intern</h2>
-            <div class="m1-sub">Kỹ thuật Phần mềm (UTE – ĐHĐN) · GPA 3.36/4.0 · C# / ASP.NET Core &amp; Next.js / TypeScript</div>
-            <p class="m1-summary">
-              <strong>Tóm tắt &amp; Mục tiêu:</strong> Sinh viên năm 4 ngành Kỹ thuật Phần mềm đam mê .NET và kiến trúc phần mềm, có kinh nghiệm xây dựng hệ thống web với ASP.NET Core &amp; Next.js, quan tâm IoT và ứng dụng AI vào sản phẩm thực tế.
+            <!-- M1 IDENTITY -->
+            <div class="identity-head">
+              <div class="avatar-box">
+                NMT
+                <span>Ảnh 1:1</span>
+              </div>
+              <div>
+                <h1 class="id-name">Nguyễn Minh Tuệ</h1>
+                <div class="id-role">Backend Developer Intern</div>
+                <div class="id-school">Kỹ thuật Phần mềm (UTE – ĐHĐN) · GPA 3.36/4.0</div>
+              </div>
+            </div>
+
+            <p class="id-bio">
+              Sinh viên năm 4 định hướng <strong>.NET (ASP.NET Core)</strong>, <strong>Next.js/TypeScript</strong> &amp; kiến trúc phần mềm sạch; quan tâm hiệu năng PostgreSQL, IoT &amp; AI ứng dụng.
             </p>
-            <div class="contact-row">
-              <span class="chip">Web: ngminhtue.id.vn</span>
-              <span class="chip">github.com/NguyenMTue</span>
-              <span class="chip">nguyenmtue3823@gmail.com</span>
-              <span class="chip privacy">Ẩn CCCD, SĐT &amp; địa chỉ nhà (K13)</span>
+
+            <div class="cta-row">
+              <span class="btn-cv">M1 · Tải CV PDF ↓</span>
+              <span class="btn-cv-ghost">Xem CV ↗</span>
+            </div>
+
+            <!-- SCROLL-SPY NAVIGATION -->
+            <nav class="spy-nav" aria-label="Sơ đồ điều hướng Scroll-Spy">
+              <div class="spy-title">Menu Scroll-Spy (Cột trái cố định)</div>
+              <div class="spy-item"><span class="spy-line"></span>01 · Giới thiệu &amp; Mục tiêu (M1)</div>
+              <div class="spy-item"><span class="spy-line"></span>02 · Học vấn &amp; Hoạt động (M2, M6)</div>
+              <div class="spy-item"><span class="spy-line"></span>03 · 6 Miền Năng lực số (M3)</div>
+              <div class="spy-item active"><span class="spy-line"></span>04 · Dự án &amp; Sản phẩm (M4)</div>
+              <div class="spy-item"><span class="spy-line"></span>05 · Chứng chỉ &amp; QR SHA-256 (M5)</div>
+              <div class="spy-item"><span class="spy-line"></span>06 · Blog kỹ thuật (M7)</div>
+            </nav>
+          </div>
+
+          <!-- SITEMAP & 3-ROLE RBAC DIAGRAM -->
+          <div class="sitemap-box" aria-label="Sitemap và Luồng phân quyền">
+            <div class="wire-subtag" style="text-transform: uppercase; letter-spacing: 0.05em;">Sitemap &amp; Phân quyền 3 vai trò (RBAC)</div>
+
+            <div class="rb-card accent">
+              <div class="rb-head">
+                <span>1. GUEST (Khách công khai)</span>
+                <span class="rb-badge">GET</span>
+              </div>
+              <div class="rb-text">
+                <code>/</code> (Dashboard M1–M7 động từ DB) · <code>/verify/[id]</code> · <code>/blog/[slug]</code> · <code>/api/portfolio</code>
+              </div>
+            </div>
+
+            <div class="rb-card">
+              <div class="rb-head">
+                <span>2. ADMIN (<code>/admin</code>)</span>
+                <span class="rb-badge">bcrypt + JWT</span>
+              </div>
+              <div class="rb-text">
+                CRUD M1–M7 · Upload Cloudinary/Local · Reset demo · <em>Chặn tự duyệt M5</em>
+              </div>
+            </div>
+
+            <div class="rb-card accent">
+              <div class="rb-head">
+                <span>3. VERIFIER (<code>/verifier</code>)</span>
+                <span class="rb-badge">SHA-256</span>
+              </div>
+              <div class="rb-text">
+                Đối chiếu link/file gốc hàng chờ <strong>PENDING</strong> → duyệt <strong>VERIFIED / REJECTED</strong>
+              </div>
+            </div>
+
+            <div class="tamper-box">
+              <strong>Chống làm giả M5:</strong> Admin sửa chứng chỉ → <strong>PostgreSQL Trigger</strong> tự reset <code>VERIFIED → PENDING</code> &amp; ghi <code>verification_logs</code>; Verifier khóa <code>verified_sha256</code>.
             </div>
           </div>
-          <div class="cv-cta">
-            <div class="btn-wire">Tải CV (PDF)</div>
-            <span class="cv-note">Lưu Cloudinary / Docker Volume</span>
+
+          <!-- CONTACT & K13 PRIVACY -->
+          <div class="contact-chips">
+            <span class="c-chip">ngminhtue.id.vn</span>
+            <span class="c-chip">github.com/NguyenMTue</span>
+            <span class="c-chip">nguyenmtue3823@gmail.com</span>
+            <span class="c-chip k13">Ẩn CCCD, SĐT &amp; địa chỉ nhà (K13)</span>
           </div>
-        </div>
-      </section>
+        </aside>
 
-      <!-- MAIN 2-COLUMN DASHBOARD -->
-      <div class="dash-grid">
-        <!-- LEFT COLUMN: M2, M3, M6 -->
-        <div class="col-stack">
-          <!-- M2: EDUCATION TIMELINE -->
-          <section class="wf-box">
-            <div class="wf-head">
-              <div class="wf-title-wrap">
-                <span class="m-tag">M2</span>
-                <h2 class="wf-title">Học vấn (Timeline)</h2>
+        <!-- RIGHT SCROLLABLE CONTENT BLUEPRINT -->
+        <div class="main-col" aria-label="Cột phải cuộn nội dung động M1-M7">
+          <!-- M1: ABOUT & CAREER GOAL -->
+          <section class="sec-box">
+            <div class="sec-head">
+              <div class="sec-title-wrap">
+                <span class="m-pill">M1</span>
+                <h2 class="sec-title">Giới thiệu &amp; Mục tiêu nghề nghiệp</h2>
               </div>
-              <span class="wf-meta">Bảng DB: educations</span>
+              <span class="sec-meta">Bảng DB: profile · Không hardcode</span>
             </div>
-            <div class="timeline">
-              <div class="tl-item">
-                <div class="tl-head">
-                  <span>ĐH Sư phạm Kỹ thuật – ĐH Đà Nẵng (UTE)</span>
-                  <span class="tl-period">09/2023 – Hiện tại</span>
-                </div>
-                <div class="tl-desc">Ngành Kỹ thuật Phần mềm (Software Engineering) · <strong>GPA: 3.36 / 4.0</strong> · Môn tiêu biểu: DSA, OOP, Database Systems, Cloud Computing.</div>
+            <div class="about-grid">
+              <div class="about-card">
+                <strong>Tóm tắt định danh số</strong>
+                Xây dựng API &amp; hệ thống web định hướng Clean Architecture, chú trọng bảo mật phân quyền, tối ưu truy vấn PostgreSQL/SQL Server.
               </div>
-              <div class="tl-item">
-                <div class="tl-head">
-                  <span>Định hướng Kiến trúc Phần mềm &amp; Cloud/AI</span>
-                  <span class="tl-period">2025 – 2026</span>
-                </div>
-                <div class="tl-desc">Thực hành Clean Architecture, CQRS, EF Core, PostgreSQL RLS/pgvector và đóng gói Docker Compose.</div>
+              <div class="about-card">
+                <strong>Mục tiêu nghề nghiệp</strong>
+                Ứng tuyển Backend / Fullstack Intern; học hỏi IoT, AI ứng dụng và đóng góp trực tiếp vào sản phẩm vận hành thực tế.
               </div>
             </div>
           </section>
 
-          <!-- M3: SKILLS & 6 DIGITAL DOMAINS -->
-          <section class="wf-box" style="flex: 1;">
-            <div class="wf-head">
-              <div class="wf-title-wrap">
-                <span class="m-tag">M3</span>
-                <h2 class="wf-title">Kỹ năng &amp; 6 Miền Năng lực số</h2>
+          <!-- M2 & M6: EDUCATION & ACTIVITIES TIMELINE (EXPERIENCE STYLE) -->
+          <section class="sec-box">
+            <div class="sec-head">
+              <div class="sec-title-wrap">
+                <span class="m-pill">M2 &amp; M6</span>
+                <h2 class="sec-title">Học vấn &amp; Hoạt động theo năm (Bố cục Experience 2 cột)</h2>
               </div>
-              <span class="wf-meta">TT 02/2025/TT-BGDĐT · Bảng DB: skills</span>
+              <span class="sec-meta">educations + activities</span>
             </div>
-            <div class="m3-wrap">
-              <div class="radar-box">
-                  <svg viewBox="0 0 156 116" width="136" height="102" aria-label="Biểu đồ Radar 6 miền năng lực số">
-                    <!-- Outer hexagon (center 78,58 radius 42) -->
-                    <polygon points="78,16 114,37 114,79 78,100 42,79 42,37" fill="none" stroke="#cbd5e1" stroke-width="1" />
-                    <!-- Mid hexagon -->
-                    <polygon points="78,30 102,44 102,72 78,86 54,72 54,44" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2" />
-                    <!-- Axes -->
-                    <line x1="78" y1="16" x2="78" y2="100" stroke="#cbd5e1" stroke-width="0.8" />
-                    <line x1="42" y1="37" x2="114" y2="79" stroke="#cbd5e1" stroke-width="0.8" />
-                    <line x1="114" y1="37" x2="42" y2="79" stroke="#cbd5e1" stroke-width="0.8" />
-                    <!-- Data polygon -->
-                    <polygon points="78,22 107,41 104,74 78,92 47,76 48,40" fill="rgba(37, 99, 235, 0.22)" stroke="#1d4ed8" stroke-width="1.6" />
-                    <!-- Labels -->
-                    <text x="78" y="10" text-anchor="middle" font-size="6.4" font-weight="700" fill="#0f172a">1. Dữ liệu</text>
-                    <text x="118" y="36" text-anchor="start" font-size="6.4" font-weight="700" fill="#0f172a">2. Hợp tác</text>
-                    <text x="118" y="83" text-anchor="start" font-size="6.4" font-weight="700" fill="#0f172a">3. Sáng tạo</text>
-                    <text x="78" y="111" text-anchor="middle" font-size="6.4" font-weight="700" fill="#0f172a">4. An toàn</text>
-                    <text x="38" y="83" text-anchor="end" font-size="6.4" font-weight="700" fill="#0f172a">5. GQVĐ</text>
-                    <text x="38" y="36" text-anchor="end" font-size="6.4" font-weight="700" fill="#0f172a">6. Ứng dụng AI</text>
-                  </svg>
-                <div class="radar-caption">Biểu đồ Radar + Link minh chứng</div>
-              </div>
-              <div class="domain-list">
-                <div class="domain-row">
-                  <div class="domain-label"><span>1. Khai thác dữ liệu (PostgreSQL / pgvector / SQL Server)</span><span>88%</span></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div>
-                </div>
-                <div class="domain-row">
-                  <div class="domain-label"><span>2. Giao tiếp &amp; hợp tác số (GitHub / PM / CI-CD)</span><span>85%</span></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 85%;"></div></div>
-                </div>
-                <div class="domain-row">
-                  <div class="domain-label"><span>3. Sáng tạo nội dung số (Next.js / Tailwind / FFmpeg)</span><span>82%</span></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
-                </div>
-                <div class="domain-row">
-                  <div class="domain-label"><span>4. An toàn số (RLS / JWT / RBAC / SHA-256)</span><span>86%</span></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 86%;"></div></div>
-                </div>
-                <div class="domain-row">
-                  <div class="domain-label"><span>5. Giải quyết vấn đề (p95 &lt; 20ms / Dry-run / NUnit)</span><span>90%</span></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
-                </div>
-                <div class="domain-row">
-                  <div class="domain-label"><span>6. Ứng dụng AI (AI Sales Agent / Muse2API / n8n)</span><span>84%</span></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 84%;"></div></div>
-                </div>
-              </div>
-            </div>
-            <div class="skill-pills">
-              <span class="skill-pill">C# / .NET 10 / ASP.NET Core</span>
-              <span class="skill-pill">TypeScript / Next.js / React</span>
-              <span class="skill-pill">EF Core / MediatR / Prisma</span>
-              <span class="skill-pill">PostgreSQL / SQL Server / Redis</span>
-              <span class="skill-pill">Docker / AWS / CI-CD</span>
-              <span class="skill-pill">Clean Architecture / CQRS</span>
-            </div>
-          </section>
-
-          <!-- M6: ACTIVITIES BY YEAR -->
-          <section class="wf-box">
-            <div class="wf-head">
-              <div class="wf-title-wrap">
-                <span class="m-tag">M6</span>
-                <h2 class="wf-title">Hoạt động &amp; Kinh nghiệm (Theo năm)</h2>
-              </div>
-              <span class="wf-meta">Bảng DB: activities</span>
-            </div>
-            <div class="act-list">
-              <div class="act-row">
-                <div class="year-badge">2026</div>
+            <div class="exp-list">
+              <div class="exp-row">
+                <div class="exp-time">09/2023 — NAY</div>
                 <div>
-                  <div class="act-title">Cuộc thi e-Portfolio 2026 &amp; Thực hành Phát triển Web</div>
-                  <div class="act-sub">Khoa Công nghệ số UTE · Thiết kế định danh số ngminhtue.id.vn &amp; học thuật</div>
+                  <div class="exp-body-title">ĐH Sư phạm Kỹ thuật – ĐHĐN (UTE) · <span>Kỹ thuật Phần mềm (GPA 3.36/4.0)</span></div>
+                  <div class="exp-body-desc">Học phần tiêu biểu: DSA, OOP, Database Systems, Cloud Computing · Thực hành CQRS, EF Core, Docker.</div>
                 </div>
               </div>
-              <div class="act-row">
-                <div class="year-badge">2025</div>
+              <div class="exp-row">
+                <div class="exp-time">2026 · CUỘC THI</div>
                 <div>
-                  <div class="act-title">Hoạt động CLB Học thuật, Đoàn – Hội &amp; Tình nguyện</div>
-                  <div class="act-sub">Tham gia làm việc nhóm dự án công nghệ, hỗ trợ sinh viên và phong trào khoa</div>
+                  <div class="exp-body-title">e-Portfolio 2026 (UTE &amp; VNNIC) · <span>Định danh số ngminhtue.id.vn</span></div>
+                  <div class="exp-body-desc">Thiết kế hồ sơ năng lực Bảng A với xác thực RBAC, mã băm SHA-256 và triển khai Cloud + Docker.</div>
+                </div>
+              </div>
+              <div class="exp-row">
+                <div class="exp-time">2025 · CLB / ĐOÀN</div>
+                <div>
+                  <div class="exp-body-title">CLB Học thuật &amp; Đoàn – Hội Khoa CNS · <span>Thành viên tích cực</span></div>
+                  <div class="exp-body-desc">Tham gia đồ án nhóm công nghệ phần mềm, chia sẻ kỹ năng Git/Backend và hoạt động tình nguyện khoa.</div>
                 </div>
               </div>
             </div>
           </section>
-        </div>
 
-        <!-- RIGHT COLUMN: M4, M5, M7 -->
-        <div class="col-stack">
-          <!-- M4: PROJECTS (03 REAL PROJECTS FROM CV) -->
-          <section class="wf-box">
-            <div class="wf-head">
-              <div class="wf-title-wrap">
-                <span class="m-tag">M4</span>
-                <h2 class="wf-title">Dự án &amp; Sản phẩm tiêu biểu (03 dự án thật)</h2>
+          <!-- M3: SKILLS & 6 DIGITAL COMPETENCY DOMAINS -->
+          <section class="sec-box">
+            <div class="sec-head">
+              <div class="sec-title-wrap">
+                <span class="m-pill">M3</span>
+                <h2 class="sec-title">Kỹ năng &amp; 6 Miền Năng lực số (Thông tư 02/2025/TT-BGDĐT)</h2>
               </div>
-              <span class="wf-meta">Bảng DB: projects · /projects/[slug]</span>
+              <span class="sec-meta">Bảng DB: skills · Kèm link minh chứng</span>
             </div>
-            <div class="proj-grid">
-              <article class="proj-card">
-                <div class="proj-head">
-                  <div class="proj-name">1. AI Travel Reseller Platform</div>
-                  <span class="proj-role">Backend Lead &amp; PM</span>
+            <div class="m3-grid">
+              <div class="radar-wrap">
+                <svg viewBox="0 0 156 112" width="116" height="84" aria-label="Biểu đồ Radar 6 miền năng lực số">
+                  <polygon class="radar-grid" points="78,16 112,35 112,75 78,94 44,75 44,35" />
+                  <polygon class="radar-grid" points="78,30 100,42 100,68 78,80 56,68 56,42" stroke-dasharray="2 2" />
+                  <line class="radar-axis" x1="78" y1="16" x2="78" y2="94" />
+                  <line class="radar-axis" x1="44" y1="35" x2="112" y2="75" />
+                  <line class="radar-axis" x1="112" y1="35" x2="44" y2="75" />
+                  <polygon class="radar-area" points="78,22 106,39 102,70 78,87 48,72 50,39" />
+                  <circle class="radar-dot" cx="78" cy="22" r="2.2" />
+                  <circle class="radar-dot" cx="106" cy="39" r="2.2" />
+                  <circle class="radar-dot" cx="102" cy="70" r="2.2" />
+                  <circle class="radar-dot" cx="78" cy="87" r="2.2" />
+                  <circle class="radar-dot" cx="48" cy="72" r="2.2" />
+                  <circle class="radar-dot" cx="50" cy="39" r="2.2" />
+                  <text class="radar-lbl" x="78" y="10" text-anchor="middle">1. Dữ liệu</text>
+                  <text class="radar-lbl" x="116" y="34" text-anchor="start">2. Hợp tác</text>
+                  <text class="radar-lbl" x="116" y="79" text-anchor="start">3. Sáng tạo</text>
+                  <text class="radar-lbl" x="78" y="106" text-anchor="middle">4. An toàn</text>
+                  <text class="radar-lbl" x="40" y="79" text-anchor="end">5. GQVĐ</text>
+                  <text class="radar-lbl" x="40" y="34" text-anchor="end">6. AI</text>
+                </svg>
+              </div>
+              <div class="domain-bars">
+                <div class="dom-item">
+                  <div class="dom-top"><span>1. Khai thác dữ liệu</span><b>88%</b></div>
+                  <div class="dom-track"><div class="dom-fill" style="width: 88%;"></div></div>
                 </div>
-                <div class="proj-points">
-                  <div><b>Vấn đề:</b> Tự động hóa tiếp thị liên kết du lịch, chống click ảo và đối soát hoa hồng thời gian thực ở tải cao.</div>
-                  <div><b>Công cụ:</b> Next.js, TypeScript, Supabase (PostgreSQL, pgvector), n8n, FFmpeg, Muse2API.</div>
-                  <div><b>Kết quả:</b> 21 migrations, RLS, Supavisor đạt <strong>1.000+ VUs (p95 &lt; 20ms)</strong>; affiliate /r/[code] lọc bot; AI Video 9:16 &amp; AI Sales Agent.</div>
-                  <div class="proj-links">
-                    <span class="link-tag">github.com/NguyenMTue/ai-travel-reseller</span>
-                    <span class="link-tag">/projects/[slug]</span>
+                <div class="dom-item">
+                  <div class="dom-top"><span>2. Giao tiếp &amp; hợp tác số</span><b>85%</b></div>
+                  <div class="dom-track"><div class="dom-fill" style="width: 85%;"></div></div>
+                </div>
+                <div class="dom-item">
+                  <div class="dom-top"><span>3. Sáng tạo nội dung số</span><b>82%</b></div>
+                  <div class="dom-track"><div class="dom-fill" style="width: 82%;"></div></div>
+                </div>
+                <div class="dom-item">
+                  <div class="dom-top"><span>4. An toàn số (RBAC/SHA)</span><b>86%</b></div>
+                  <div class="dom-track"><div class="dom-fill" style="width: 86%;"></div></div>
+                </div>
+                <div class="dom-item">
+                  <div class="dom-top"><span>5. Giải quyết vấn đề</span><b>90%</b></div>
+                  <div class="dom-track"><div class="dom-fill" style="width: 90%;"></div></div>
+                </div>
+                <div class="dom-item">
+                  <div class="dom-top"><span>6. Ứng dụng trí tuệ AI</span><b>84%</b></div>
+                  <div class="dom-track"><div class="dom-fill" style="width: 84%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- M4: PROJECTS (#projects BRITTANY CHIANG STYLE) -->
+          <section class="sec-box">
+            <div class="sec-head">
+              <div class="sec-title-wrap">
+                <span class="m-pill">M4</span>
+                <h2 class="sec-title">Dự án &amp; Sản phẩm (Kiểu thẻ ngang #projects · 03 dự án thật)</h2>
+              </div>
+              <span class="sec-meta">Bảng DB: projects</span>
+            </div>
+            <div class="proj-list">
+              <article class="proj-card">
+                <div class="proj-preview">
+                  <div class="proj-preview-kicker">Preview / Metric</div>
+                  <div class="proj-preview-stat">1.000+ VUs<br />p95 &lt; 20ms</div>
+                  <div class="proj-preview-role">Backend Lead &amp; PM</div>
+                </div>
+                <div>
+                  <div class="proj-title">
+                    <span>AI Travel Reseller Platform</span>
+                    <span class="proj-arrow">↗</span>
                   </div>
+                  <div class="proj-desc">
+                    <strong>Vấn đề → Kết quả:</strong> Tự động hóa affiliate du lịch &amp; lọc bot click ảo; triển khai 21 migrations, RLS, Supavisor, AI Video 9:16 &amp; AI Sales Agent.
+                  </div>
+                  <div class="teal-pills">
+                    <span class="t-pill">Next.js</span>
+                    <span class="t-pill">TypeScript</span>
+                    <span class="t-pill">PostgreSQL</span>
+                    <span class="t-pill">pgvector</span>
+                    <span class="t-pill">n8n</span>
+                    <span class="t-pill">FFmpeg</span>
+                  </div>
+                  <div class="proj-links">Repo: github.com/NguyenMTue/ai-travel-reseller · Chi tiết: /projects/[slug]</div>
                 </div>
               </article>
 
               <article class="proj-card">
-                <div class="proj-head">
-                  <div class="proj-name">2. ManagerAttendance</div>
-                  <span class="proj-role">Fullstack .NET Developer</span>
+                <div class="proj-preview">
+                  <div class="proj-preview-kicker">Preview / Metric</div>
+                  <div class="proj-preview-stat">Dry-run Excel<br />RBAC &amp; JWT</div>
+                  <div class="proj-preview-role">Fullstack .NET Dev</div>
                 </div>
-                <div class="proj-points">
-                  <div><b>Vấn đề:</b> Quản lý chấm công đa vai trò (Developer, QA, Manager) và nhập file Excel hàng loạt dễ sai lệch định dạng.</div>
-                  <div><b>Công cụ:</b> .NET 10, ASP.NET Core, EF Core, SQL Server, Next.js, JWT, ExcelDataReader, NUnit &amp; Moq.</div>
-                  <div><b>Kết quả:</b> RESTful API (Repository + UoW, EF Core TPH); import Excel bất đồng bộ có dry-run validation; RBAC Identity &amp; JWT.</div>
-                  <div class="proj-links">
-                    <span class="link-tag">github.com/NguyenMTue/ManagerAttendance</span>
-                    <span class="link-tag">/projects/[slug]</span>
+                <div>
+                  <div class="proj-title">
+                    <span>ManagerAttendance</span>
+                    <span class="proj-arrow">↗</span>
                   </div>
+                  <div class="proj-desc">
+                    <strong>Vấn đề → Kết quả:</strong> Chấm công đa vai trò &amp; nhập Excel hàng loạt; xây REST API (Repository + UoW, EF Core TPH), import có dry-run validation &amp; unit test.
+                  </div>
+                  <div class="teal-pills">
+                    <span class="t-pill">.NET 10</span>
+                    <span class="t-pill">ASP.NET Core</span>
+                    <span class="t-pill">EF Core</span>
+                    <span class="t-pill">SQL Server</span>
+                    <span class="t-pill">Next.js</span>
+                    <span class="t-pill">NUnit &amp; Moq</span>
+                  </div>
+                  <div class="proj-links">Repo: github.com/NguyenMTue/ManagerAttendance · Chi tiết: /projects/[slug]</div>
                 </div>
               </article>
 
               <article class="proj-card">
-                <div class="proj-head">
-                  <div class="proj-name">3. Movie Reservation Website</div>
-                  <span class="proj-role">Backend Developer</span>
+                <div class="proj-preview">
+                  <div class="proj-preview-kicker">Preview / Metric</div>
+                  <div class="proj-preview-stat">RESTful API<br />Genre Module</div>
+                  <div class="proj-preview-role">Backend Developer</div>
                 </div>
-                <div class="proj-points">
-                  <div><b>Vấn đề:</b> Hệ thống đặt vé xem phim cần phân hệ quản lý thể loại (Genre) chuẩn RESTful và kiểm tra dữ liệu chặt chẽ.</div>
-                  <div><b>Công cụ:</b> ASP.NET Core, Entity Framework Core, SQL Server, Redis, Postman.</div>
-                  <div><b>Kết quả:</b> Hoàn thiện CRUD RESTful APIs cho module Genre, chuẩn hóa validation và kiểm thử API với Postman.</div>
-                  <div class="proj-links">
-                    <span class="link-tag">github.com/NguyenHuuDinh135/MovieReservation</span>
-                    <span class="link-tag">/projects/[slug]</span>
+                <div>
+                  <div class="proj-title">
+                    <span>Movie Reservation Website</span>
+                    <span class="proj-arrow">↗</span>
                   </div>
+                  <div class="proj-desc">
+                    <strong>Vấn đề → Kết quả:</strong> Hệ thống đặt vé xem phim cần module quản lý thể loại chuẩn RESTful; hoàn thiện CRUD API, validation &amp; kiểm thử Postman.
+                  </div>
+                  <div class="teal-pills">
+                    <span class="t-pill">ASP.NET Core</span>
+                    <span class="t-pill">EF Core</span>
+                    <span class="t-pill">SQL Server</span>
+                    <span class="t-pill">Redis</span>
+                    <span class="t-pill">Postman</span>
+                  </div>
+                  <div class="proj-links">Repo: github.com/NguyenHuuDinh135/MovieReservation · Chi tiết: /projects/[slug]</div>
                 </div>
               </article>
             </div>
           </section>
 
-          <!-- M5: CERTIFICATES & ANTI-TAMPER FLOW -->
-          <section class="wf-box" style="flex: 1;">
-            <div class="wf-head">
-              <div class="wf-title-wrap">
-                <span class="m-tag">M5</span>
-                <h2 class="wf-title">Thành tích &amp; Chứng chỉ (Luồng xác thực SHA-256)</h2>
+          <!-- M5: CERTIFICATES & QR ANTI-TAMPER -->
+          <section class="sec-box">
+            <div class="sec-head">
+              <div class="sec-title-wrap">
+                <span class="m-pill">M5</span>
+                <h2 class="sec-title">Thành tích &amp; Chứng chỉ xác thực SHA-256 + QR</h2>
               </div>
-              <span class="wf-meta">certificates + verification_logs</span>
+              <span class="sec-meta">/verify/[id] · certificates + verification_logs</span>
             </div>
-            <div class="cert-list">
+            <div class="cert-grid">
               <div class="cert-card verified">
                 <div>
-                  <div class="cert-title">Chứng chỉ / Giải thưởng tiêu biểu (Đã được Verifier đối chiếu)</div>
-                  <div class="cert-meta">Đơn vị cấp · Ngày cấp · Mã tra cứu gốc · Lưu người duyệt &amp; thời điểm duyệt</div>
-                  <div class="cert-badges">
-                    <span class="status-badge ok">✓ ĐÃ XÁC THỰC (VERIFIED)</span>
-                    <span class="hash-pill">SHA-256: 9f4c...a21e</span>
-                    <span class="link-tag">/verify/[id]</span>
-                    <span class="link-tag">Link nguồn gốc</span>
-                  </div>
+                  <span class="cert-badge ok">✓ ĐÃ XÁC THỰC (VERIFIED)</span>
+                  <div class="cert-name">Chứng chỉ / Khen thưởng đã đối chiếu nguồn gốc</div>
+                  <div class="cert-hash">SHA-256: 9f4c...a21e · Lưu người &amp; giờ duyệt</div>
                 </div>
-                <div class="qr-wire" title="QR trỏ về /verify/[id]">
-                  <svg viewBox="0 0 24 24" width="24" height="24" aria-label="Mã QR đối chiếu chứng chỉ">
+                <div class="qr-box" title="Mã QR trỏ về /verify/[id]">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-label="QR đối chiếu chứng chỉ">
                     <rect x="2" y="2" width="7" height="7" fill="none" stroke="#0f172a" stroke-width="2" />
                     <rect x="4" y="4" width="3" height="3" fill="#0f172a" />
                     <rect x="15" y="2" width="7" height="7" fill="none" stroke="#0f172a" stroke-width="2" />
@@ -1095,55 +1312,69 @@
                   </svg>
                 </div>
               </div>
-
               <div class="cert-card pending">
                 <div>
-                  <div class="cert-title">Chứng chỉ mới thêm hoặc vừa bị chỉnh sửa sau khi duyệt</div>
-                  <div class="cert-meta">Chưa hiện huy hiệu xác thực trên trang công khai cho tới khi Verifier duyệt lại</div>
-                  <div class="cert-badges">
-                    <span class="status-badge wait">◷ CHỜ DUYỆT (PENDING)</span>
-                    <span class="hash-pill">SHA-256 cập nhật tự động</span>
-                  </div>
+                  <span class="cert-badge wait">◷ CHỜ XÁC THỰC (PENDING)</span>
+                  <div class="cert-name">Chứng chỉ mới / vừa sửa (Trigger tự reset)</div>
+                  <div class="cert-hash">Chưa hiện huy hiệu cho đến khi Verifier duyệt</div>
                 </div>
-                <div class="qr-wire" style="font-size: 6px; color: #b45309; font-weight: 700; text-align: center;">Ẩn QR</div>
-              </div>
-
-              <div class="antitamper-note">
-                <strong>Cơ chế chống làm giả:</strong> Mọi chỉnh sửa trên bản ghi đã <code>VERIFIED</code> đều kích hoạt <strong>PostgreSQL Trigger</strong> tự động reset về <code>PENDING</code> và ghi lịch sử vào <code>verification_logs</code>.
               </div>
             </div>
           </section>
 
-          <!-- M7: BLOG (BONUS) -->
-          <section class="wf-box">
-            <div class="wf-head">
-              <div class="wf-title-wrap">
-                <span class="m-tag bonus">M7</span>
-                <h2 class="wf-title">Blog &amp; Nhật ký phát triển (Khuyến khích)</h2>
+          <!-- M7: BLOG / WRITING -->
+          <section class="sec-box">
+            <div class="sec-head">
+              <div class="sec-title-wrap">
+                <span class="m-pill bonus">M7</span>
+                <h2 class="sec-title">Blog &amp; Nhật ký phát triển (Kiểu Writing · Khuyến khích)</h2>
               </div>
-              <span class="wf-meta">Bảng DB: posts · /blog/[slug]</span>
+              <span class="sec-meta">Bảng DB: posts · /blog/[slug]</span>
             </div>
-            <div class="blog-grid">
-              <article class="blog-card">
-                <div class="blog-title">Tối ưu PostgreSQL RLS &amp; pgvector đạt p95 &lt; 20ms ở tải 1.000+ VUs</div>
-                <div class="blog-meta">Database · Hiệu năng · Đọc chi tiết →</div>
-              </article>
-              <article class="blog-card">
-                <div class="blog-title">Chống làm giả minh chứng SHA-256 bằng PostgreSQL Trigger &amp; Docker</div>
-                <div class="blog-meta">Bảo mật · DevOps · Đọc chi tiết →</div>
-              </article>
+            <div class="blog-list">
+              <div class="blog-row">
+                <span class="blog-yr">2026</span>
+                <span class="blog-ttl">Tối ưu PostgreSQL RLS &amp; pgvector p95 &lt; 20ms ↗</span>
+              </div>
+              <div class="blog-row">
+                <span class="blog-yr">2026</span>
+                <span class="blog-ttl">Chống làm giả SHA-256 bằng Trigger &amp; Docker ↗</span>
+              </div>
             </div>
           </section>
         </div>
       </div>
 
-      <!-- FOOTER ARCHITECTURE BAR -->
-      <footer class="footer-bar">
-        <span><strong>Mobile Responsive (K5):</strong> 375px–430px không cuộn ngang</span>
+      <!-- 3. BOTTOM ARCHITECTURE FOOTER -->
+      <footer class="foot-bar">
+        <span><strong>Responsive (K5):</strong> Mobile 375px–430px gộp 1 cột, không cuộn ngang</span>
         <span><strong>Tái lập (K11):</strong> <code>docker compose up</code> + Seed</span>
-        <span><strong>Cloud Public (K1*, K2*):</strong> <code>https://ngminhtue.id.vn</code> (≤ 60s)</span>
+        <span><strong>Cloud Public (K1/K2):</strong> Vercel + Neon + Cloudinary · <code>https://ngminhtue.id.vn</code> (≤ 60s)</span>
       </footer>
     </main>
   </div>
+
+  <script>
+    function syncButtonLabel() {
+      var btn = document.getElementById("themeToggleBtn");
+      if (!btn) return;
+      btn.textContent = document.body.classList.contains("light-print")
+        ? "Đổi sang Nền tối (Brittany Style)"
+        : "Đổi sang Nền sáng (In giấy)";
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light-print");
+      syncButtonLabel();
+    }
+
+    (function initThemeFromQuery() {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("theme") === "light") {
+        document.body.classList.add("light-print");
+      }
+      syncButtonLabel();
+    })();
+  </script>
 </body>
 </html>
