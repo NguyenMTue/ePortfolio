@@ -22,6 +22,22 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  if (pathname === "/api/verifier" || pathname.startsWith("/api/verifier/")) {
+    if (!session) {
+      return NextResponse.json(
+        { error: "Vui lòng đăng nhập để tiếp tục." },
+        { status: 401 },
+      );
+    }
+    if (session.role !== "VERIFIER") {
+      return NextResponse.json(
+        { error: "Chỉ tài khoản VERIFIER mới có quyền truy cập API xác thực." },
+        { status: 403 },
+      );
+    }
+    return NextResponse.next();
+  }
+
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     if (!session) {
       const loginUrl = new URL("/login", request.url);
@@ -59,5 +75,11 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*", "/verifier/:path*", "/login"],
+  matcher: [
+    "/admin/:path*",
+    "/api/admin/:path*",
+    "/verifier/:path*",
+    "/api/verifier/:path*",
+    "/login",
+  ],
 };
