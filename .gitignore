@@ -20,7 +20,7 @@ coverage/
 next-env.d.ts
 
 # Local file uploads fallback (Docker/dev)
-uploads/
+/uploads/
 
 # Logs & OS artifacts
 *.log

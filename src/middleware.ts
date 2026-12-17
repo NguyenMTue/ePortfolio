@@ -6,6 +6,22 @@ export async function middleware(request: NextRequest) {
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value ?? "";
   const session = token ? await verifySessionToken(token) : null;
 
+  if (pathname === "/api/admin" || pathname.startsWith("/api/admin/")) {
+    if (!session) {
+      return NextResponse.json(
+        { error: "Vui lòng đăng nhập để tiếp tục." },
+        { status: 401 },
+      );
+    }
+    if (session.role !== "ADMIN") {
+      return NextResponse.json(
+        { error: "Bạn không có quyền quản trị." },
+        { status: 403 },
+      );
+    }
+    return NextResponse.next();
+  }
+
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     if (!session) {
       const loginUrl = new URL("/login", request.url);
@@ -43,5 +59,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/verifier/:path*", "/login"],
+  matcher: ["/admin/:path*", "/api/admin/:path*", "/verifier/:path*", "/login"],
 };
