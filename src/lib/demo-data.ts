@@ -38,6 +38,7 @@ export async function seedDemoContent(db: PrismaClient): Promise<void> {
           "Sinh viên năm 4 ngành Kỹ thuật Phần mềm tại Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng, định hướng phát triển .NET (C#, ASP.NET Core), Next.js/TypeScript và kiến trúc phần mềm.",
         careerGoal:
           "Mong muốn học hỏi công nghệ mới (IoT, AI ứng dụng), tích lũy kinh nghiệm thực chiến và đóng góp trực tiếp vào các dự án phần mềm thực tế trong vai trò Backend / Fullstack Developer Intern.",
+        cvPdfUrl: "/cv/CV_NguyenMinhTue.pdf",
         contactEmail: "nguyenmtue3823@gmail.com",
         githubUrl: "https://github.com/NguyenMTue",
         websiteUrl: "https://ngminhtue.id.vn",

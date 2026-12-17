@@ -3,6 +3,7 @@
 GLOBALRULES.md
 PLAN.md
 THETESTRULE.md
+/Cv_NguyenMinhTue.pdf
 
 # Environment variables (Checklist K9 — never commit secrets)
 .env

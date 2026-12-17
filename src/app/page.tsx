@@ -65,7 +65,11 @@ export default async function HomePage() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <PublicHeader brandName={profile?.fullName} />
 
-      <main className="mx-auto flex max-w-6xl flex-col gap-8 overflow-x-hidden px-4 py-8 sm:px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto flex max-w-6xl flex-col gap-8 overflow-x-hidden px-4 py-8 focus:outline-none sm:px-6"
+      >
         {data.dbState !== "connected" || !profile ? (
           <section className="rounded-2xl border border-amber-200 bg-amber-50 p-6 sm:p-8">
             <p className="text-xs font-bold uppercase tracking-wider text-amber-800">
@@ -147,16 +151,26 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                {/* Primary CTA: Download CV PDF */}
+                {/* Primary CTA: Download / Preview CV PDF */}
                 <div className="flex shrink-0 flex-wrap gap-2.5">
                   {isSafePublicHref(profile.cvPdfUrl) ? (
-                    <a
-                      href={profile.cvPdfUrl}
-                      download
-                      className="inline-flex items-center justify-center rounded-xl bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800"
-                    >
-                      Tải CV PDF ↓
-                    </a>
+                    <>
+                      <a
+                        href={profile.cvPdfUrl}
+                        download="CV_NguyenMinhTue.pdf"
+                        className="inline-flex items-center justify-center rounded-xl bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                      >
+                        Tải CV PDF ↓
+                      </a>
+                      <a
+                        href={profile.cvPdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                      >
+                        Xem CV ↗
+                      </a>
+                    </>
                   ) : (
                     <span className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-600">
                       Chưa đính kèm file CV PDF
@@ -187,7 +201,7 @@ export default async function HomePage() {
               <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs font-semibold">
                 <a
                   href={`mailto:${profile.contactEmail}`}
-                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-800 hover:bg-slate-50"
+                  className="max-w-full break-all rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                 >
                   Email: {profile.contactEmail}
                 </a>
@@ -196,7 +210,7 @@ export default async function HomePage() {
                     href={profile.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-blue-700 hover:bg-slate-50"
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-blue-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                   >
                     GitHub ↗
                   </a>
@@ -206,7 +220,7 @@ export default async function HomePage() {
                     href={profile.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-blue-700 hover:bg-slate-50"
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-blue-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                   >
                     LinkedIn ↗
                   </a>
@@ -216,7 +230,7 @@ export default async function HomePage() {
                     href={profile.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-emerald-700 hover:bg-slate-50"
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-emerald-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                   >
                     Website chính chủ ↗
                   </a>
@@ -305,15 +319,15 @@ export default async function HomePage() {
               </div>
 
               <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-start">
-                <div className="lg:col-span-5">
+                <div className="min-w-0 lg:col-span-5">
                   <DigitalCompetencyRadar domains={domainSummary} />
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+                <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:col-span-7">
                   {domainSummary.map((bucket) => (
                     <div
                       key={bucket.domain}
-                      className="rounded-xl border border-slate-200 bg-slate-50/50 p-4"
+                      className="min-w-0 rounded-xl border border-slate-200 bg-slate-50/50 p-4"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-xs font-bold text-slate-900">
@@ -399,7 +413,7 @@ export default async function HomePage() {
                   {projects.map((proj) => (
                     <article
                       key={proj.id}
-                      className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/40 p-5"
+                      className="flex min-w-0 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/40 p-5"
                     >
                       <div className="space-y-3">
                         {isSafePublicHref(proj.thumbnailUrl) && (
@@ -532,7 +546,7 @@ export default async function HomePage() {
                   {certificates.map((cert) => (
                     <article
                       key={cert.id}
-                      className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/40 p-5 sm:flex-row"
+                      className="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/40 p-5 sm:flex-row"
                     >
                       <div className="min-w-0 flex-1 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
@@ -566,7 +580,7 @@ export default async function HomePage() {
                           Đơn vị cấp: <strong>{cert.issuer}</strong>
                         </p>
                         {cert.credentialCode && (
-                          <p className="text-xs text-slate-600">
+                          <p className="break-all text-xs text-slate-600">
                             Mã chứng chỉ: <code>{cert.credentialCode}</code>
                           </p>
                         )}
@@ -588,7 +602,7 @@ export default async function HomePage() {
                         <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold">
                           <Link
                             href={cert.verifyPath}
-                            className="text-blue-700 hover:underline"
+                            className="rounded text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                           >
                             Kiểm chứng SHA-256 →
                           </Link>
@@ -597,7 +611,7 @@ export default async function HomePage() {
                               href={cert.credentialUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-slate-700 hover:underline"
+                              className="rounded text-slate-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                             >
                               Nguồn gốc ↗
                             </a>
@@ -607,7 +621,7 @@ export default async function HomePage() {
                               href={cert.evidenceFileUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-emerald-700 hover:underline"
+                              className="rounded text-emerald-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                             >
                               Tệp minh chứng ↗
                             </a>
@@ -618,7 +632,7 @@ export default async function HomePage() {
                       <Link
                         href={cert.verifyPath}
                         title={`Mở trang xác thực cho ${cert.title}`}
-                        className="flex shrink-0 flex-col items-center justify-center self-start rounded-xl border border-slate-200 bg-white p-2.5 transition hover:border-blue-300"
+                        className="flex shrink-0 flex-col items-center justify-center self-start rounded-xl border border-slate-200 bg-white p-2.5 transition hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                       >
                         <svg
                           viewBox={`-2 -2 ${cert.qrSvg.size + 4} ${cert.qrSvg.size + 4}`}
@@ -679,7 +693,7 @@ export default async function HomePage() {
                         {group.items.map((act) => (
                           <div
                             key={act.id}
-                            className="rounded-xl border border-slate-200 bg-slate-50/40 p-4"
+                            className="min-w-0 rounded-xl border border-slate-200 bg-slate-50/40 p-4"
                           >
                             <div className="flex flex-wrap items-center gap-2 text-[11px]">
                               <span className="rounded bg-blue-50 px-2 py-0.5 font-semibold text-blue-800">
@@ -749,7 +763,7 @@ export default async function HomePage() {
                   {posts.map((post) => (
                     <article
                       key={post.id}
-                      className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/40 p-5"
+                      className="flex min-w-0 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/40 p-5"
                     >
                       <div className="space-y-2.5">
                         {isSafePublicHref(post.coverUrl) && (

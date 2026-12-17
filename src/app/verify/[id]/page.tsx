@@ -42,11 +42,15 @@ export default async function VerifyCertificatePage({
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <PublicHeader />
 
-      <main className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-8 sm:px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto flex max-w-4xl flex-col gap-6 overflow-x-hidden px-4 py-8 focus:outline-none sm:px-6"
+      >
         <div>
           <Link
             href="/#m5"
-            className="inline-flex items-center text-xs font-semibold text-blue-700 hover:underline"
+            className="inline-flex items-center rounded-md text-xs font-semibold text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
           >
             ← Quay lại Dashboard công khai (M5)
           </Link>

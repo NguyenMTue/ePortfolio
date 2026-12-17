@@ -4,9 +4,9 @@ interface DigitalCompetencyRadarProps {
   domains: DigitalDomainSummary[];
 }
 
-const CENTER_X = 220;
-const CENTER_Y = 172;
-const MAX_RADIUS = 104;
+const CENTER_X = 240;
+const CENTER_Y = 175;
+const MAX_RADIUS = 100;
 const RING_LEVELS = [25, 50, 75, 100];
 
 const LABEL_LAYOUT: Array<{
@@ -14,12 +14,12 @@ const LABEL_LAYOUT: Array<{
   y: number;
   anchor: "start" | "middle" | "end";
 }> = [
-  { x: 220, y: 36, anchor: "middle" },
-  { x: 324, y: 112, anchor: "start" },
-  { x: 324, y: 224, anchor: "start" },
-  { x: 220, y: 302, anchor: "middle" },
-  { x: 116, y: 224, anchor: "end" },
-  { x: 116, y: 112, anchor: "end" },
+  { x: 240, y: 36, anchor: "middle" },
+  { x: 344, y: 112, anchor: "start" },
+  { x: 344, y: 228, anchor: "start" },
+  { x: 240, y: 306, anchor: "middle" },
+  { x: 136, y: 228, anchor: "end" },
+  { x: 136, y: 112, anchor: "end" },
 ];
 
 function getVertexPoint(index: number, ratio: number): { x: number; y: number } {
@@ -56,10 +56,10 @@ export function DigitalCompetencyRadar({
       </div>
 
       <svg
-        viewBox="0 0 440 340"
+        viewBox="0 0 480 350"
         role="img"
         aria-label={`Biểu đồ 6 miền năng lực số: ${ariaSummary}`}
-        className="mx-auto h-auto w-full max-w-[440px]"
+        className="mx-auto h-auto w-full max-w-[480px]"
       >
         <title>{`Biểu đồ 6 miền năng lực số (${ariaSummary})`}</title>
 
@@ -104,7 +104,7 @@ export function DigitalCompetencyRadar({
             x={CENTER_X + 4}
             y={CENTER_Y - (MAX_RADIUS * level) / 100 + 3}
             fontSize={9}
-            fill="#64748b"
+            fill="#475569"
           >
             {level}%
           </text>
